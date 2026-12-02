@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Velora+ design tokens
+   Brand colours come from the official Brand Identity sheet:
+   Forest #123D32 · Ivory #F5F3EB · Lime #C7F36B. Other values are tints
+   and shades of those three, used for depth only (never for the logo).
+   ========================================================================== */
+
+@font-face { font-family: "Poppins"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/Poppins-Regular.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/Poppins-Medium.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/Poppins-Bold.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/Inter-Regular.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/Inter-Medium.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/Inter-SemiBold.woff") format("woff"); }
+
+:root {
+  /* Brand */
+  --forest: #123D32;
+  --ivory: #F5F3EB;
+  --lime: #C7F36B;
+
+  /* Tints and shades (depth only) */
+  --forest-950: #0A231C;
+  --forest-900: #0E2E26;
+  --forest-700: #1E5A49;
+  --forest-500: #3F6B5E;
+  --forest-300: #8FA39B;
+  --ivory-100: #FBFAF6;
+  --ivory-300: #E9E6DB;
+  --ivory-500: #D6D2C3;
+  --ink: #17302A;          /* body text on ivory */
+  --ink-soft: #4A5C56;     /* secondary text on ivory */
+  --on-dark: #F5F3EB;
+  --on-dark-soft: rgba(245, 243, 235, .74);
+  --line-light: rgba(18, 61, 50, .14);
+  --line-dark: rgba(245, 243, 235, .18);
+  --danger: #B3261E;
+
+  /* Typography */
+  --font-display: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --fs-eyebrow: .78rem;
+  --fs-small: .875rem;
+  --fs-body: 1.0625rem;
+  --fs-lead: clamp(1.125rem, 1rem + .45vw, 1.3rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);
+  --fs-h2: clamp(2rem, 1.5rem + 2.1vw, 3.4rem);
+  --fs-h1: clamp(2.8rem, 1.6rem + 5.4vw, 6.4rem);
+
+  /* Space & shape */
+  --wrap: 1240px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section: clamp(72px, 9vw, 140px);
+  --radius: 22px;          /* echoes the rounded square of the brand icon */
+  --radius-sm: 12px;
+  --pill: 999px;
+  --bar: clamp(56px, 7vw, 110px); /* thickness of the "plus" bars */
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .7, .1, 1);
+  --t-fast: .18s;
+  --t: .45s;
+
+  --header-h: 72px;
+  --shadow: 0 24px 60px -28px rgba(10, 35, 28, .45);
+}

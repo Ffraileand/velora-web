@@ -1,0 +1,73 @@
+import { CONFIG } from '../config.js';
+import { href } from '../router.js';
+import { esc } from './ui.js';
+
+const fld = (id, label, control, { full = false, opt = false, f }) => `
+  <div class="fld${full ? ' full' : ''}">
+    <label for="${id}">${esc(label)}${opt ? ` <span class="opt">${esc(f.optional)}</span>` : ''}</label>
+    ${control}
+    <span class="err" id="${id}-err" aria-live="polite"></span>
+  </div>`;
+
+const select = (id, name, opts, f, required = true) =>
+  `<select id="${id}" name="${name}"${required ? ' required' : ''} aria-describedby="${id}-err"><option value="">${esc(f.choose)}</option>${opts.map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
+
+export function formHTML(type, t, lang) {
+  const f = t.forms; const p = `${type}-`;
+  const input = (n, kind, ac, req = true) => `<input id="${p}${n}" name="${n}" type="${kind}"${ac ? ` autocomplete="${ac}"` : ''}${req ? ' required' : ''} aria-describedby="${p}${n}-err">`;
+  let h = `<form class="form" id="form-${type}" novalidate data-type="${type}">`;
+  h += fld(`${p}name`, f.name, input('name', 'text', 'name'), { f });
+  h += fld(`${p}email`, f.email, input('email', 'email', 'email'), { f });
+  if (type === 'test') {
+    h += fld(`${p}city`, f.city, select(`${p}city`, 'city', ['Bilbao', 'Madrid', 'Zaragoza', f.cityOther], f), { f });
+    h += fld(`${p}model`, f.model, select(`${p}model`, 'model', ['Haizea', 'Bare', 'Tximista', 'Oinaztu'], f), { f });
+    h += fld(`${p}phone`, f.phone, input('phone', 'tel', 'tel', false), { f, opt: true });
+  }
+  if (type === 'biz') {
+    h += fld(`${p}company`, f.company, input('company', 'text', 'organization'), { f });
+    h += fld(`${p}city`, f.city, select(`${p}city`, 'city', ['Bilbao', 'Madrid', 'Zaragoza', f.cityOther], f), { f });
+    h += fld(`${p}staff`, f.staff, select(`${p}staff`, 'staff', f.staffOpts, f), { f });
+    h += fld(`${p}phone`, f.phone, input('phone', 'tel', 'tel', false), { f, opt: true });
+  }
+  const msgReq = type === 'info';
+  h += fld(`${p}message`, f.message, `<textarea id="${p}message" name="message"${msgReq ? ' required' : ''} aria-describedby="${p}message-err"></textarea>`, { f, full: true, opt: !msgReq });
+  h += `<div class="fld full"><label class="chk" for="${p}privacy"><input type="checkbox" id="${p}privacy" name="privacy" required aria-describedby="${p}privacy-err"><span>${esc(f.privacy)} <a href="${href('privacy', lang)}">${esc(f.privacyLink)}</a>.</span></label><span class="err" id="${p}privacy-err" aria-live="polite"></span></div>`;
+  h += `<div class="full"><button class="btn btn-forest" type="submit">${esc(f.send)} <span class="arrow" aria-hidden="true">→</span></button></div>`;
+  h += `<div class="form-status" role="status" hidden></div></form>`;
+  return h;
+}
+
+export function bindForm(form, t) {
+  const f = t.forms;
+  const status = form.querySelector('.form-status');
+  const check = el => {
+    let msg = '';
+    if (el.type === 'checkbox') { if (el.required && !el.checked) msg = f.errors.privacy; }
+    else if (el.required && !el.value.trim()) msg = f.errors.required;
+    else if (el.type === 'email' && el.value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())) msg = f.errors.email;
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    const err = form.querySelector(`#${el.id}-err`); if (err) err.textContent = msg;
+    return !msg;
+  };
+  const fields = [...form.querySelectorAll('input, select, textarea')];
+  fields.forEach(el => el.addEventListener('blur', () => { if (el.getAttribute('aria-invalid') !== null) check(el); }));
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const bad = fields.filter(el => !check(el));
+    if (bad.length) { bad[0].focus(); return; }
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.form = form.dataset.type;
+    const submit = form.querySelector('[type="submit"]');
+    const show = (cls, text) => { status.hidden = false; status.className = `form-status ${cls}`; status.textContent = text; };
+    if (!CONFIG.formEndpoint) { show('info', f.demo); return; }
+    submit.disabled = true; submit.firstChild.textContent = `${f.sending} `;
+    try {
+      const res = await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      if (!res.ok) throw new Error(res.status);
+      form.reset(); fields.forEach(el => el.removeAttribute('aria-invalid'));
+      show('ok', f.ok);
+    } catch { show('bad', f.fail); }
+    finally { submit.disabled = false; submit.firstChild.textContent = `${f.send} `; }
+  });
+}
