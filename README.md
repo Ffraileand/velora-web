@@ -14,14 +14,14 @@ Web de marca de **Velora+** (Velora Mobility, S.L.) y campaña de lanzamiento de
 
 | Ruta | Página |
 |---|---|
-| `#/es/inicio` · `#/en/home` | Portada: Haizea como protagonista, promesas Velora+, formas de compra, campaña |
-| `#/es/haizea` · `#/en/haizea` | Producto: precio, especificaciones, ventajas y gama completa |
-| `#/es/diseno-y-tecnologia` · `#/en/design-and-technology` | Motor, batería, transmisión, luces y app, antirrobo, fabricación |
-| `#/es/velora-plus` · `#/en/velora-plus` | Servicios Care, Team y Free, cómo funciona, empresas, preguntas frecuentes |
-| `#/es/galeria` · `#/en/gallery` | Galería con filtros y visor (bicicleta, detalles, campaña, marca) |
-| `#/es/marca` · `#/en/brand` | Quiénes somos, propuesta de valor, valores, nombres e identidad visual |
-| `#/es/contacto` · `#/en/contact` | Formularios: prueba, empresas e información (`?tipo=prueba|empresas|info`) |
-| `#/es/privacidad` · `#/en/privacy` | Política de privacidad (texto provisional) |
+| `#es-inicio` · `#en-home` | Portada: Haizea como protagonista, promesas Velora+, formas de compra, campaña |
+| `#es-haizea` · `#en-haizea` | Producto: precio, especificaciones, ventajas y gama completa |
+| `#es-diseno-y-tecnologia` · `#en-design-and-technology` | Motor, batería, transmisión, luces y app, antirrobo, fabricación |
+| `#es-velora-plus` · `#en-velora-plus` | Servicios Care, Team y Free, cómo funciona, empresas, preguntas frecuentes |
+| `#es-galeria` · `#en-gallery` | Galería con filtros y visor (bicicleta, detalles, campaña, marca) |
+| `#es-marca` · `#en-brand` | Quiénes somos, propuesta de valor, valores, nombres e identidad visual |
+| `#es-contacto` · `#en-contact` | Formularios: prueba, empresas e información (`?tipo=prueba|empresas|info`) |
+| `#es-privacidad` · `#en-privacy` | Política de privacidad (texto provisional) |
 
 Todos los datos de producto, precios y servicios proceden del plan de marketing de Velora+ (Grupo F2). Las especificaciones de Haizea son **objetivos de diseño pendientes de validación**, y la web lo indica.
 
@@ -30,7 +30,7 @@ Todos los datos de producto, precios y servicios proceden del plan de marketing 
 El proyecto de referencia es un único `index.html` de 1,2 MB con todo el código, los textos y las imágenes incrustados. Aquí se mantiene lo que funciona de esa referencia (JavaScript sin dependencias, rutas con `#`, selector de idioma, formularios con validación) y se organiza el código en módulos:
 
 - **HTML + CSS + JavaScript (módulos ES)**, sin frameworks ni paso de compilación. Se publica tal cual en GitHub Pages y se edita con cualquier editor.
-- **Rutas con `#`** (`#/es/haizea`): funcionan en GitHub Pages sin configuración de servidor.
+- **Rutas con `#`** (`#es-haizea`): funcionan en GitHub Pages sin configuración de servidor.
 - **Fuentes propias** (Poppins e Inter, licencia OFL), sin llamadas a Google Fonts: carga más rápida y sin terceros.
 - **Sin cookies.** Solo se guarda en el navegador el idioma elegido.
 
@@ -47,7 +47,7 @@ velora-web/
 │   ├── js/
 │   │   ├── main.js         # Arranque, render de páginas y metadatos
 │   │   ├── config.js       # Idiomas, rutas, menú y destino de formularios
-│   │   ├── router.js       # Rutas #/<idioma>/<página>
+│   │   ├── router.js       # Rutas #<idioma>-<página>
 │   │   ├── i18n.js         # Idioma por defecto y preferencia guardada
 │   │   ├── content/es.js   # Todos los textos en español
 │   │   ├── content/en.js   # Todos los textos en inglés

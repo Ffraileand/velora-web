@@ -1,7 +1,7 @@
 {
   "name": "Velora+",
   "short_name": "Velora+",
-  "start_url": "./#/es/inicio",
+  "start_url": "./#es-inicio",
   "display": "standalone",
   "background_color": "#123D32",
   "theme_color": "#123D32",

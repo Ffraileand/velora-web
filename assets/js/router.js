@@ -1,14 +1,14 @@
 import { CONFIG } from './config.js';
 
-// Hash routes: #/<lang>/<slug>[?query]. Hash routing works on GitHub Pages
-// without server rewrites, like the reference project.
+// Hash routes: #<lang>-<slug>[?query], the same pattern as the reference
+// project (#es-inicio). Works on GitHub Pages without server rewrites.
 export function href(key, lang, query = '') {
   const slug = (CONFIG.routes[key] || CONFIG.routes.home)[lang];
-  return `#/${lang}/${slug}${query ? `?${query}` : ''}`;
+  return `#${lang}-${slug}${query ? `?${query}` : ''}`;
 }
 
 export function parse(hash = location.hash) {
-  const m = hash.match(/^#\/([a-z]{2})\/([^?]*)(?:\?(.*))?$/);
+  const m = hash.match(/^#([a-z]{2})-([a-z0-9-]*)(?:\?(.*))?$/);
   if (!m) return null;
   const [, lang, slug, q] = m;
   if (!CONFIG.languages.includes(lang)) return null;

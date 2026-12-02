@@ -9,7 +9,7 @@ export const CONFIG = {
   // JSON POST, e.g. Formspree: 'https://formspree.io/f/xxxxxxx'.
   formEndpoint: '',
 
-  // Route keys and their slug in each language: #/<lang>/<slug>
+  // Route keys and their slug in each language: #<lang>-<slug>
   routes: {
     home:    { es: 'inicio',              en: 'home' },
     haizea:  { es: 'haizea',              en: 'haizea' },

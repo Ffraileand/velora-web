@@ -69,7 +69,7 @@ function render() {
 
 window.addEventListener('hashchange', render);
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[href^="#/"]');
+  const a = e.target.closest('a[href^="#es-"], a[href^="#en-"]');
   if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); window.scrollTo({ top: 0 }); }
 });
 render();
