@@ -107,7 +107,7 @@ En `campaign/`:
 | `velora-marquesina-instalada-es.png` / `-en.png` | Montaje fotográfico: la marquesina instalada en una parada real |
 | `brand/` | Logotipos vectoriales extraídos del *Brand Identity* (sin modificar) |
 
-El estilo, con rotulación y garabatos dibujados a mano sobre el producto, sigue la referencia de campaña aportada (marquesina de Guava), adaptada a los colores y la tipografía de Velora+. Antes de imprimir, la imprenta debe confirmar las sangrías y el formato exacto del soporte.
+El diseño combina las referencias de campaña aportadas: el escenario oscuro con foco de luz y reflejo en el suelo de los banners de producto, el marco, la cinta y los medallones de los carteles clásicos de bicicletas, el bloque de precio y la descripción de los folletos de oferta, y algún trazo a mano. Todo va en los colores y la tipografía de Velora+. Antes de imprimir, la imprenta debe confirmar las sangrías y el formato exacto del soporte.
 
 ## Accesibilidad, rendimiento y SEO
 
