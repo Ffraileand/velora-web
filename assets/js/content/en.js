@@ -85,8 +85,8 @@ export default {
     ],
     streetEyebrow: 'On the street',
     streetTitle: 'The launch campaign.',
-    streetLead: 'Haizea arrives at bus shelters with a simple message: your 7 km, without the sweat.',
-    streetAlt: 'Simulation of the Haizea poster installed in a city bus shelter',
+    streetLead: 'Haizea arrives at bus shelters with a simple message: your 7 km, no sweat.',
+    streetAlt: 'Haizea poster installed in a city bus shelter (photo mock-up)',
     streetLink: 'See the gallery',
     bandTest: ['Try it on your own route', 'Take a test ride on your own commute, with your Velora workshop.', 'Book a test ride'],
     bandBiz: ['Does your company need a mobility plan?', 'Spain’s Ley 9/2025 requires work centres with more than 200 workers (or 100 per shift) to have a sustainable mobility plan that includes cycling. Velora+ Team puts it into practice.', 'Talk to us']
@@ -213,7 +213,7 @@ export default {
       cockpit: 'Handlebar, display and light',
       rack: 'Rack and rear light',
       poster: 'Launch poster',
-      street: 'Simulation at a bus stop',
+      street: 'Installed at a bus stop',
       wordmark: 'Horizontal wordmark',
       icon: 'Icon',
       app: 'App icon'

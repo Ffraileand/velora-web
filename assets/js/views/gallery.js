@@ -14,7 +14,7 @@ function items(t, lang) {
     { cat: 'detail', label: g.cockpit, ...bike('cockpit') },
     { cat: 'detail', label: g.rack, ...bike('rack') },
     { cat: 'campaign', size: 'tall', label: g.poster, img: asset(`img/campaign/marquesina-haizea-${lang}.jpg`), w: 900, h: 1329, alt: g.poster },
-    { cat: 'campaign', size: 'wide', label: g.street, img: asset('img/campaign/marquesina-simulacion.jpg'), w: 1600, h: 900, alt: t.home.streetAlt },
+    { cat: 'campaign', size: 'tall', label: g.street, img: asset(`img/campaign/marquesina-instalada-${lang}.jpg`), w: 996, h: 1548, alt: t.home.streetAlt },
     { cat: 'brand', dark: true, contain: true, label: g.wordmark, img: asset('img/brand/velora-wordmark.svg'), w: 580, h: 112, alt: 'Velora+' },
     { cat: 'brand', contain: true, label: g.icon, img: asset('img/brand/velora-icon.svg'), w: 142, h: 142, alt: 'Velora+' },
     { cat: 'brand', dark: true, contain: true, label: g.app, img: asset('img/brand/velora-app-icon.svg'), w: 150, h: 150, alt: 'Velora+' }

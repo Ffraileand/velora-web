@@ -405,3 +405,5 @@ a.card:hover, .card.lift:hover { transform: translateY(-4px); box-shadow: var(--
 @media (max-width: 700px) {
   .page-head .wrap { padding-right: 44px; }
 }
+.street-fig { margin: 0; justify-self: center; width: min(100%, 440px); }
+.street-fig img { border-radius: var(--radius); box-shadow: var(--shadow); }

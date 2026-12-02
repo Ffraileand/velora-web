@@ -86,7 +86,7 @@ export default {
     streetEyebrow: 'En la calle',
     streetTitle: 'La campaña de lanzamiento.',
     streetLead: 'Haizea llega a las marquesinas con un mensaje sencillo: tus 7 km, sin sudar.',
-    streetAlt: 'Simulación de la marquesina de Haizea instalada en una parada de autobús urbana',
+    streetAlt: 'Marquesina de Haizea instalada en una parada de autobús (montaje fotográfico)',
     streetLink: 'Ver la galería',
     bandTest: ['Pruébala en tu ruta', 'Haz la prueba en tu propio recorrido, con tu taller Velora.', 'Pide tu prueba'],
     bandBiz: ['¿Tu empresa necesita un plan de movilidad?', 'La Ley 9/2025 obliga a los centros de trabajo de más de 200 personas (o 100 por turno) a tener un plan de movilidad sostenible que incluya la bici. Velora+ Team lo pone en marcha.', 'Habla con nosotros']
@@ -213,7 +213,7 @@ export default {
       cockpit: 'Manillar, pantalla y luz',
       rack: 'Portabultos y luz trasera',
       poster: 'Marquesina de lanzamiento',
-      street: 'Simulación en una parada',
+      street: 'Instalada en una parada',
       wordmark: 'Logotipo horizontal',
       icon: 'Icono',
       app: 'Icono de app'

@@ -76,8 +76,8 @@ export default function home(t, lang) {
       <p class="lead">${esc(h.streetLead)}</p>
       <p><a class="text-link" href="${href('gallery', lang)}">${esc(h.streetLink)}</a></p>
     </div>
-    <figure class="reveal" style="margin:0">
-      <img src="${asset('img/campaign/marquesina-simulacion.jpg')}" alt="${esc(h.streetAlt)}" width="1600" height="900" loading="lazy" style="border-radius:var(--radius);box-shadow:var(--shadow)">
+    <figure class="reveal street-fig">
+      <img src="${asset(`img/campaign/marquesina-instalada-${lang}.jpg`)}" alt="${esc(h.streetAlt)}" width="996" height="1548" loading="lazy">
     </figure>
   </div>
 </section>

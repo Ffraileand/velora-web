@@ -101,13 +101,13 @@ En `campaign/`:
 
 | Archivo | Uso |
 |---|---|
-| `velora-haizea-marquesina-es.pdf` / `-en.pdf` | Vectorial, para imprenta (formato mupi 120 × 176 cm, proporción 1185 × 1750 mm) |
-| `velora-haizea-marquesina-es.png` / `-en.png` | 2400 px, para presentaciones |
+| `velora-haizea-marquesina-es.pdf` / `-en.pdf` | Para imprenta (formato mupi 120 × 176 cm, proporción 1185 × 1750 mm) |
+| `velora-haizea-marquesina-es.jpg` / `-en.jpg` | 2400 px, para presentaciones |
 | `velora-haizea-marquesina-es.svg` / `-en.svg` | Fuente editable |
-| `velora-marquesina-simulacion-urbana.png` | Simulación instalada en una parada de autobús |
+| `velora-marquesina-instalada-es.png` / `-en.png` | Montaje fotográfico: la marquesina instalada en una parada real |
 | `brand/` | Logotipos vectoriales extraídos del *Brand Identity* (sin modificar) |
 
-Antes de imprimir, la imprenta debe confirmar las sangrías y el formato exacto del soporte.
+El estilo, con rotulación y garabatos dibujados a mano sobre el producto, sigue la referencia de campaña aportada (marquesina de Guava), adaptada a los colores y la tipografía de Velora+. Antes de imprimir, la imprenta debe confirmar las sangrías y el formato exacto del soporte.
 
 ## Accesibilidad, rendimiento y SEO
 
