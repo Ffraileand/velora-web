@@ -693,3 +693,21 @@ h1:focus, h1[tabindex="-1"]:focus, .confirm:focus { outline: none; }
 .benefit h3 { color: var(--forest); }
 .model-card .render img { background: var(--ivory); }
 .path-title::before { display: none; }
+
+/* v5: "E-bikes" is a real link; the arrow (or hover) opens the model list */
+.main-nav .has-sub { display: flex; align-items: center; }
+.main-nav .sub-link { padding-right: 4px; }
+.has-sub.active > .sub-link { color: var(--forest); background: var(--ivory); }
+.has-sub.active > .sub-btn { background: transparent; color: var(--on-dark-soft); }
+.sub-btn { padding: 8px 8px; margin-left: 2px; }
+.sub-btn .chev { margin: 0 2px; }
+@media (min-width: 1241px) {
+  .main-nav .has-sub:hover > .sub, .main-nav .has-sub:focus-within > .sub { display: flex; }
+  .main-nav .sub::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+}
+@media (max-width: 1240px) {
+  .main-nav .has-sub { display: block; }
+  .main-nav .has-sub > .sub-btn { display: none; }
+  .main-nav .has-sub > .sub { display: flex; }
+  .has-sub.active > .sub-link { background: transparent; color: var(--lime); }
+}

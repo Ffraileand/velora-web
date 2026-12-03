@@ -1,6 +1,6 @@
-import { href } from '../router.js?v=20261203d';
-import { esc, head, btn, pageHead } from '../components/ui.js?v=20261203d';
-import { modelFigure } from '../components/media.js?v=20261203d';
+import { href } from '../router.js?v=20261203e';
+import { esc, head, btn, pageHead } from '../components/ui.js?v=20261203e';
+import { modelFigure } from '../components/media.js?v=20261203e';
 
 // E-bikes overview: the four Velora e-bikes, grouped by family.
 export default function ebikes(t, lang) {
@@ -14,6 +14,7 @@ export default function ebikes(t, lang) {
         <h3><a href="${href(k, lang)}">${esc(m.name)}</a></h3>
         <p class="muted">${esc(m.blurb)}</p>
         <p class="model-price"><strong>${esc(m.price)}</strong> <span>${esc(t.common.rrp)}</span></p>
+        <p>${btn(`${t.ebikes.see} ${m.name}`, href(k, lang), 'btn-forest')}</p>
       </div>
     </article>`;
   };

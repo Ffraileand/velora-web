@@ -1,5 +1,5 @@
-import { esc, asset, pageHead } from '../components/ui.js?v=20261203d';
-import { productImg, captionFor } from '../components/media.js?v=20261203d';
+import { esc, asset, pageHead } from '../components/ui.js?v=20261203e';
+import { productImg, captionFor } from '../components/media.js?v=20261203e';
 
 // Gallery items. Bicycle images are concept renders (WebP).
 function items(t, lang) {

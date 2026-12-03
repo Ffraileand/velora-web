@@ -1,6 +1,6 @@
-import { CONFIG } from '../config.js?v=20261203d';
-import { href, translate } from '../router.js?v=20261203d';
-import { esc, asset } from './ui.js?v=20261203d';
+import { CONFIG } from '../config.js?v=20261203e';
+import { href, translate } from '../router.js?v=20261203e';
+import { esc, asset } from './ui.js?v=20261203e';
 
 
 
@@ -11,7 +11,8 @@ export function renderHeader(t, lang, route) {
     const [group, ...kids] = k;
     const active = [group, ...kids].includes(route.key);
     return `<li class="has-sub${active ? ' active' : ''}">
-      <button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-${group}">${esc(t.nav[group])}<span class="chev" aria-hidden="true"></span></button>
+      <a class="sub-link" href="${href(group, lang)}"${cur(group)}>${esc(t.nav[group])}</a>
+      <button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-${group}" aria-label="${esc(t.nav.modelsMenu)}"><span class="chev" aria-hidden="true"></span></button>
       <ul class="sub" id="sub-${group}">
         <li><a href="${href(group, lang)}"${cur(group)}>${esc(t.nav.allEbikes)}</a></li>
         ${kids.map(c => `<li><a href="${href(c, lang)}"${cur(c)}><b>${esc(t.nav[c])}</b><small>${esc(t.models?.[c]?.kind || '')}</small></a></li>`).join('')}
@@ -36,6 +37,8 @@ export function renderHeader(t, lang, route) {
   </div>`;
 }
 
+let outsideBound = false, outsideClose = () => {};
+
 export function bindHeader(el, onLang) {
   const menu = el.querySelector('.menu-btn');
   const nav = el.querySelector('#main-nav');
@@ -57,7 +60,8 @@ export function bindHeader(el, onLang) {
   nav.querySelectorAll('.has-sub').forEach(li => li.addEventListener('focusout', e => {
     if (!nav.classList.contains('open') && !li.contains(e.relatedTarget)) li.querySelector('.sub-btn').setAttribute('aria-expanded', 'false');
   }));
-  document.addEventListener('click', e => { if (!e.target.closest('.has-sub')) closeSubs(); });
+  outsideClose = closeSubs;
+  if (!outsideBound) { outsideBound = true; document.addEventListener('click', e => { if (!e.target.closest('.has-sub')) outsideClose(); }); }
   nav.addEventListener('click', e => { if (e.target.closest('a')) { closeSubs(); close(); } });
   nav.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;

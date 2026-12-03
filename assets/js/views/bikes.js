@@ -1,6 +1,6 @@
-import { href } from '../router.js?v=20261203d';
-import { esc, head, btn, pageHead } from '../components/ui.js?v=20261203d';
-import { productFigure } from '../components/media.js?v=20261203d';
+import { href } from '../router.js?v=20261203e';
+import { esc, head, btn, pageHead } from '../components/ui.js?v=20261203e';
+import { productFigure } from '../components/media.js?v=20261203e';
 
 // Catalogue of Velora's conventional (non-electric) bikes. Fictitious models for the academic project.
 export default function bikes(t, lang) {

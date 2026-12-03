@@ -39,7 +39,7 @@ export default {
     next: 'Siguiente',
     sticky: 'Pide tu prueba'
   },
-  nav: { home: 'Inicio', ebikes: 'E-bikes', allEbikes: 'Todas las e-bikes', haizea: 'Haizea', bare: 'Bare', tximista: 'Tximista', oinaztu: 'Oinaztu', bikes: 'Bicis', tech: 'Tecnología', plus: 'Velora+', gallery: 'Galería', brand: 'Nuestra marca', business: 'Empresas', contact: 'Contacto', strategy: 'Estrategia de marketing' },
+  nav: { home: 'Inicio', ebikes: 'E-bikes', modelsMenu: 'Ver los modelos de e-bikes', allEbikes: 'Todas las e-bikes', haizea: 'Haizea', bare: 'Bare', tximista: 'Tximista', oinaztu: 'Oinaztu', bikes: 'Bicis', tech: 'Tecnología', plus: 'Velora+', gallery: 'Galería', brand: 'Nuestra marca', business: 'Empresas', contact: 'Contacto', strategy: 'Estrategia de marketing' },
 
   home: {
     rangeE: ['E-bikes Velora', 'Haizea, Bare, Tximista y Oinaztu', 'Urbanas y plegables, con motor de 250 W →'],
@@ -632,6 +632,7 @@ export default {
       ['Urbanas: de puerta a puerta.', 'Ruedas de 28″ y cuadro de paso bajo o medio.', ['haizea', 'bare']],
       ['Plegables: del tren a la oficina.', 'Ruedas de 20″ para combinar la bici con el tren o el metro.', ['tximista', 'oinaztu']]
     ],
+    see: 'Ver',
     others: 'Otras e-bikes Velora',
     bikesEyebrow: 'Sin motor',
     bikesTitle: '¿Buscas una bici sin motor?',

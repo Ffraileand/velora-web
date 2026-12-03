@@ -1,5 +1,5 @@
-import { esc, pageHead } from '../components/ui.js?v=20261203d';
-import { formHTML, bindForm } from '../components/forms.js?v=20261203d';
+import { esc, pageHead } from '../components/ui.js?v=20261203e';
+import { formHTML, bindForm } from '../components/forms.js?v=20261203e';
 
 const TYPES = ['test', 'biz', 'info'];
 // Query values accepted in the URL: ?tipo=prueba|empresas|info (or test|biz|info).

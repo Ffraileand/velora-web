@@ -39,7 +39,7 @@ export default {
     next: 'Next',
     sticky: 'Book a test ride'
   },
-  nav: { home: 'Home', ebikes: 'E-bikes', allEbikes: 'All e-bikes', haizea: 'Haizea', bare: 'Bare', tximista: 'Tximista', oinaztu: 'Oinaztu', bikes: 'Bikes', tech: 'Technology', plus: 'Velora+', gallery: 'Gallery', brand: 'Our brand', business: 'Business', contact: 'Contact', strategy: 'Marketing strategy' },
+  nav: { home: 'Home', ebikes: 'E-bikes', modelsMenu: 'Show e-bike models', allEbikes: 'All e-bikes', haizea: 'Haizea', bare: 'Bare', tximista: 'Tximista', oinaztu: 'Oinaztu', bikes: 'Bikes', tech: 'Technology', plus: 'Velora+', gallery: 'Gallery', brand: 'Our brand', business: 'Business', contact: 'Contact', strategy: 'Marketing strategy' },
 
   home: {
     rangeE: ['Velora e-bikes', 'Haizea, Bare, Tximista and Oinaztu', 'Urban and folding, with a 250 W motor →'],
@@ -632,6 +632,7 @@ export default {
       ['Urban: door to door.', '28″ wheels and a low or mid-step frame.', ['haizea', 'bare']],
       ['Folding: from train to office.', '20″ wheels to combine cycling with the train or metro.', ['tximista', 'oinaztu']]
     ],
+    see: 'See',
     others: 'Other Velora e-bikes',
     bikesEyebrow: 'No motor',
     bikesTitle: 'Looking for a bike without a motor?',

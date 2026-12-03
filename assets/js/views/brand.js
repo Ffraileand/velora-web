@@ -1,4 +1,4 @@
-import { esc, eyebrow, head, pageHead } from '../components/ui.js?v=20261203d';
+import { esc, eyebrow, head, pageHead } from '../components/ui.js?v=20261203e';
 
 export default function brand(t) {
   const b = t.brand;

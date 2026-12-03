@@ -1,6 +1,6 @@
-import { CONFIG } from '../config.js?v=20261203d';
-import { href } from '../router.js?v=20261203d';
-import { esc, head, pageHead } from '../components/ui.js?v=20261203d';
+import { CONFIG } from '../config.js?v=20261203e';
+import { href } from '../router.js?v=20261203e';
+import { esc, head, pageHead } from '../components/ui.js?v=20261203e';
 
 export default function strategy(t, lang) {
   const s = t.strategy;

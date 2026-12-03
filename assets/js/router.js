@@ -1,4 +1,4 @@
-import { CONFIG } from './config.js?v=20261203d';
+import { CONFIG } from './config.js?v=20261203e';
 
 // Hash routes: #<lang>-<slug>[?query], the same pattern as the reference
 // project (#es-inicio). Works on GitHub Pages without server rewrites.

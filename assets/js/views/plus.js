@@ -1,7 +1,7 @@
-import { href } from '../router.js?v=20261203d';
-import { esc, head, btn, ticks, pageHead } from '../components/ui.js?v=20261203d';
-import { quizHTML, mountQuiz } from '../components/quiz.js?v=20261203d';
-import { confirmHTML } from '../components/forms.js?v=20261203d';
+import { href } from '../router.js?v=20261203e';
+import { esc, head, btn, ticks, pageHead } from '../components/ui.js?v=20261203e';
+import { quizHTML, mountQuiz } from '../components/quiz.js?v=20261203e';
+import { confirmHTML } from '../components/forms.js?v=20261203e';
 
 const CITIES = ['Bilbao', 'Madrid', 'Zaragoza'];
 

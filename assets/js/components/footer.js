@@ -1,6 +1,6 @@
-import { CONFIG } from '../config.js?v=20261203d';
-import { href, translate } from '../router.js?v=20261203d';
-import { esc, asset } from './ui.js?v=20261203d';
+import { CONFIG } from '../config.js?v=20261203e';
+import { href, translate } from '../router.js?v=20261203e';
+import { esc, asset } from './ui.js?v=20261203e';
 
 
 
