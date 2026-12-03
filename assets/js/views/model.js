@@ -1,22 +1,31 @@
+import { CONFIG } from '../config.js';
 import { href } from '../router.js';
-import { esc, eyebrow, head, btn, ticks, pageHead } from '../components/ui.js';
-import { productFigure } from '../components/media.js';
+import { esc, head, btn, ticks, pageHead } from '../components/ui.js';
+import { modelFigure } from '../components/media.js';
 
-export default function haizea(t, lang) {
-  const h = t.haizea;
-  return `
+// One page per Velora e-bike. Haizea has the full copy in t.haizea; the other
+// models override only what is specific to them (t.models[key].page).
+export function modelPage(key) {
+  return function render(t, lang) {
+    const m = t.models[key];
+    const h = key === 'haizea' ? t.haizea : { ...t.haizea, ...m.page };
+    const col = CONFIG.models.indexOf(key);
+    const hl = i => (i === col ? ' class="hl"' : '');
+    const others = CONFIG.models.filter(k => k !== key);
+    return `
 ${pageHead({ eyebrow: h.eyebrow, title: h.title, lead: h.lead })}
 
 <section class="section">
   <div class="wrap split">
     <div class="product-stage reveal">
-      ${productFigure('side', t, { eager: true })}
+      ${modelFigure(key, t, { eager: true })}
     </div>
     <div class="reveal" style="display:grid;gap:22px">
       <div class="chips">${h.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>
-      <div class="price-block"><span class="big">${esc(h.price)}</span><span class="pnote">${esc(h.priceNote)}</span></div>
+      <div class="price-block"><span class="big">${esc(m.price)}</span><span class="pnote">${esc(h.priceNote)}</span></div>
+      <p class="muted">${esc(m.services)}</p>
       <div class="btn-row">
-        ${btn(h.ctaTest, href('contact', lang, 'tipo=prueba'), 'btn-forest')}
+        ${btn(h.ctaTest, href('contact', lang, `tipo=prueba&modelo=${m.name}`), 'btn-forest')}
         ${btn(h.ctaCare, href('plus', lang), 'btn-outline')}
       </div>
       <div style="display:grid;gap:12px">
@@ -48,11 +57,16 @@ ${pageHead({ eyebrow: h.eyebrow, title: h.title, lead: h.lead })}
     ${head({ eb: h.rangeEyebrow, n: 2, title: h.rangeTitle, lead: h.rangeLead })}
     <div class="table-scroll reveal" tabindex="0" role="region" aria-label="${esc(h.rangeTitle)}">
       <table class="spec range">
-        <thead><tr><td></td>${h.range.map((m, i) => `<th scope="col"${i === 0 ? ' class="hl"' : ''}>${esc(m[0])}<small>${esc(m[1])}</small></th>`).join('')}</tr></thead>
-        <tbody>${h.rangeRows.map((row, r) => `<tr><th scope="row">${esc(row)}</th>${h.range.map((m, i) => `<td${i === 0 ? ' class="hl"' : ''}>${esc(m[r + 2])}</td>`).join('')}</tr>`).join('')}</tbody>
+        <thead><tr><td></td>${h.range.map((r, i) => `<th scope="col"${hl(i)}><a href="${href(CONFIG.models[i], lang)}">${esc(r[0])}</a><small>${esc(r[1])}</small></th>`).join('')}</tr></thead>
+        <tbody>${h.rangeRows.map((row, r) => `<tr><th scope="row">${esc(row)}</th>${h.range.map((x, i) => `<td${hl(i)}>${esc(x[r + 2])}</td>`).join('')}</tr>`).join('')}</tbody>
       </table>
     </div>
     <p class="footnote">${esc(h.rangeNote)} ${esc(t.common.targets)}</p>
+    <nav class="model-switch reveal" aria-label="${esc(t.ebikes.others)}">
+      <span>${esc(t.ebikes.others)}</span>
+      ${others.map(k => `<a href="${href(k, lang)}">${esc(t.models[k].name)} <small>${esc(t.models[k].kind)}</small></a>`).join('')}
+    </nav>
   </div>
 </section>`;
+  };
 }

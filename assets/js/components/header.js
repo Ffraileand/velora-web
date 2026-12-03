@@ -5,14 +5,24 @@ import { esc, asset } from './ui.js';
 
 
 export function renderHeader(t, lang, route) {
-  const links = CONFIG.nav.map(k =>
-    `<li><a href="${href(k, lang)}" data-key="${k}"${route.key === k ? ' aria-current="page"' : ''}>${esc(t.nav[k])}</a></li>`).join('');
+  const cur = k => route.key === k ? ' aria-current="page"' : '';
+  const links = CONFIG.nav.map(k => {
+    if (!Array.isArray(k)) return `<li><a href="${href(k, lang)}" data-key="${k}"${cur(k)}>${esc(t.nav[k])}</a></li>`;
+    const [group, ...kids] = k;
+    const active = [group, ...kids].includes(route.key);
+    return `<li class="has-sub${active ? ' active' : ''}">
+      <button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-${group}">${esc(t.nav[group])}<span class="chev" aria-hidden="true"></span></button>
+      <ul class="sub" id="sub-${group}">
+        <li><a href="${href(group, lang)}"${cur(group)}>${esc(t.nav.allEbikes)}</a></li>
+        ${kids.map(c => `<li><a href="${href(c, lang)}"${cur(c)}><b>${esc(t.nav[c])}</b><small>${esc(t.models[c].kind)}</small></a></li>`).join('')}
+      </ul></li>`;
+  }).join('');
   const langs = CONFIG.languages.map(l =>
     `<button type="button" data-lang="${l}" data-href="${translate(route, l)}" aria-pressed="${l === lang}" lang="${l}">${l.toUpperCase()}</button>`).join('');
   return `
   <div class="wrap bar">
-    <a class="brand-link" href="${href('home', lang)}" aria-label="Velora+ · ${esc(t.nav.home)}">
-      <img src="${asset('img/brand/velora-wordmark.svg')}" alt="Velora+" width="165" height="32">
+    <a class="brand-link" href="${href('home', lang)}" aria-label="Velora · ${esc(t.nav.home)}">
+      <img src="${asset('img/brand/velora-name.svg')}" alt="Velora" width="132" height="32">
     </a>
     <nav class="main-nav" id="main-nav" aria-label="${esc(t.common.mainNav)}">
       <ul>${links}</ul>
@@ -37,7 +47,23 @@ export function bindHeader(el, onLang) {
     document.body.style.overflow = open ? 'hidden' : '';
     if (open) nav.querySelector('a')?.focus();
   });
-  nav.addEventListener('click', e => { if (e.target.closest('a')) close(); });
+  const subs = [...nav.querySelectorAll('.sub-btn')];
+  const closeSubs = except => subs.forEach(b => { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
+  subs.forEach(b => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    closeSubs(b); b.setAttribute('aria-expanded', String(open));
+    if (open && !nav.classList.contains('open')) b.nextElementSibling.querySelector('a')?.focus();
+  }));
+  nav.querySelectorAll('.has-sub').forEach(li => li.addEventListener('focusout', e => {
+    if (!nav.classList.contains('open') && !li.contains(e.relatedTarget)) li.querySelector('.sub-btn').setAttribute('aria-expanded', 'false');
+  }));
+  document.addEventListener('click', e => { if (!e.target.closest('.has-sub')) closeSubs(); });
+  nav.addEventListener('click', e => { if (e.target.closest('a')) { closeSubs(); close(); } });
+  nav.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const b = e.target.closest('.has-sub')?.querySelector('.sub-btn');
+    if (b && b.getAttribute('aria-expanded') === 'true') { e.stopPropagation(); b.setAttribute('aria-expanded', 'false'); b.focus(); }
+  });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { close(); menu.focus(); } });
   el.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => onLang(b.dataset.lang, b.dataset.href)));
   return close;

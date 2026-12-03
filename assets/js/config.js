@@ -12,7 +12,12 @@ export const CONFIG = {
   // Route keys and their slug in each language: #<lang>-<slug>
   routes: {
     home:    { es: 'inicio',              en: 'home' },
+    ebikes:  { es: 'e-bikes',             en: 'e-bikes' },
     haizea:  { es: 'haizea',              en: 'haizea' },
+    bare:    { es: 'bare',                en: 'bare' },
+    tximista: { es: 'tximista',           en: 'tximista' },
+    oinaztu: { es: 'oinaztu',             en: 'oinaztu' },
+    bikes:   { es: 'bicis',               en: 'bikes' },
     tech:    { es: 'diseno-y-tecnologia', en: 'design-and-technology' },
     plus:    { es: 'velora-plus',         en: 'velora-plus' },
     gallery: { es: 'galeria',             en: 'gallery' },
@@ -23,8 +28,11 @@ export const CONFIG = {
     privacy: { es: 'privacidad',          en: 'privacy' }
   },
 
-  // Order of the main navigation.
-  nav: ['home', 'haizea', 'tech', 'plus', 'business', 'gallery', 'brand', 'contact'],
+  // Order of the main navigation. An array entry is a drop-down: [key, ...children].
+  nav: ['home', ['ebikes', 'haizea', 'bare', 'tximista', 'oinaztu'], 'bikes', 'tech', 'plus', 'business', 'gallery', 'brand', 'contact'],
+
+  // Velora e-bike models (each has its own page).
+  models: ['haizea', 'bare', 'tximista', 'oinaztu'],
 
   // Public URL, used for absolute links (Open Graph, campaign QR codes).
   siteUrl: 'https://ffraileand.github.io/velora-web/',

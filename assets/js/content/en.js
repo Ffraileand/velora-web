@@ -3,20 +3,25 @@
 // validated in testing.
 export default {
   meta: {
-    site: 'Velora+',
-    description: 'Velora+: Haizea, Velora’s urban e-bike, and the Velora+ Care, Team and Free services. A local Velora workshop, repair or replacement within 48 hours, theft cover and one known monthly price.',
+    site: 'Velora',
+    description: 'Velora: urban and folding e-bikes, mountain and city bikes, and the Velora+ Care, Team and Free services. A local Velora workshop, repair or replacement within 48 hours, theft cover and one known monthly price.',
     titles: {
-      home: 'Velora+ · Haizea, the urban e-bike that keeps you riding',
-      haizea: 'Haizea · urban e-bike · Velora+',
-      tech: 'Design and technology · Velora+',
+      home: 'Velora · Haizea, the urban e-bike that keeps you riding',
+      haizea: 'Haizea · urban e-bike · Velora',
+      tech: 'Design and technology · Velora',
       plus: 'Velora+ services · Care, Team and Free',
-      gallery: 'Gallery · Velora+',
-      brand: 'Our brand · Velora+',
-      contact: 'Contact and test ride · Velora+',
+      gallery: 'Gallery · Velora',
+      brand: 'Our brand · Velora',
+      contact: 'Contact and test ride · Velora',
       business: 'Employers · Velora+ Team and Ley 9/2025',
-      strategy: 'Marketing strategy · Velora+',
-      privacy: 'Privacy · Velora+',
-      notFound: 'Page not found · Velora+'
+      strategy: 'Marketing strategy · Velora',
+      privacy: 'Privacy · Velora',
+      ebikes: 'Velora e-bikes · Haizea, Bare, Tximista and Oinaztu',
+      bare: 'Bare · premium urban e-bike · Velora',
+      tximista: 'Tximista · folding e-bike · Velora',
+      oinaztu: 'Oinaztu · premium folding e-bike · Velora',
+      bikes: 'Mountain and city bikes · Velora',
+      notFound: 'Page not found · Velora'
     }
   },
   common: {
@@ -35,9 +40,11 @@ export default {
     next: 'Next',
     sticky: 'Book a test ride'
   },
-  nav: { home: 'Home', haizea: 'Haizea', tech: 'Design & technology', plus: 'Velora+', gallery: 'Gallery', brand: 'Our brand', business: 'Business', contact: 'Contact', strategy: 'Marketing strategy' },
+  nav: { home: 'Home', ebikes: 'E-bikes', allEbikes: 'All e-bikes', haizea: 'Haizea', bare: 'Bare', tximista: 'Tximista', oinaztu: 'Oinaztu', bikes: 'Bikes', tech: 'Technology', plus: 'Velora+', gallery: 'Gallery', brand: 'Our brand', business: 'Business', contact: 'Contact', strategy: 'Marketing strategy' },
 
   home: {
+    rangeE: ['Velora e-bikes', 'Haizea, Bare, Tximista and Oinaztu', 'Urban and folding, with a 250 W motor →'],
+    rangeB: ['Velora bikes', 'Mountain and city', 'No motor, at your Velora dealer →'],
     eyebrow: 'New Haizea · urban e-bike',
     title: ['Your 7 km,', 'without the sweat.'],
     lead: 'Haizea is Velora’s urban e-bike. Buy it, rent it or get it through work, and a nearby Velora workshop keeps it on the road.',
@@ -219,6 +226,8 @@ export default {
       drivetrain: '7-speed drivetrain',
       cockpit: 'Handlebar, display and light',
       rack: 'Rack and rear light',
+      montana: 'Mountain bike',
+      urbana: 'City bike',
       poster: 'Launch poster',
       street: 'Installed at a bus stop',
       wordmark: 'Horizontal wordmark',
@@ -234,7 +243,7 @@ export default {
     whoEyebrow: 'Who we are',
     whoTitle: 'One brand for the bike, one for the service.',
     who: [
-      ['Velora', 'Names all four bikes and carries 25 years of trust.'],
+      ['Velora', 'Names the bikes (e-bikes and the conventional range) and carries 25 years of trust.'],
       ['Velora+', 'Names only the services: the “+” is the service layer, sold by the same dealers.']
     ],
     propEyebrow: 'Value proposition',
@@ -248,14 +257,7 @@ export default {
     ],
     namesEyebrow: 'Names from the north',
     namesTitle: 'Four Basque names.',
-    names: [['Haizea', '“the wind”'], ['Bare', '“calm”'], ['Tximista', '“lightning”'], ['Oinaztu', '“to flash”']],
-    idEyebrow: 'Visual identity',
-    idTitle: 'Logo, colour and type.',
-    tagline: 'Your city. Your freedom. Zero worries.',
-    taglineEs: '',
-    logos: ['Horizontal wordmark', 'Icon', 'App icon'],
-    palette: [['Forest', '#123D32'], ['Ivory', '#F5F3EB'], ['Lime', '#C7F36B']],
-    type: [['Poppins', 'Headlines and logo'], ['Inter', 'Text and interface']]
+    names: [['Haizea', '“the wind”'], ['Bare', '“calm”'], ['Tximista', '“lightning”'], ['Oinaztu', '“to flash”']]
   },
 
   contact: {
@@ -314,7 +316,11 @@ export default {
     transmision: 'Close-up of Haizea’s drivetrain and pedals',
     'buje-trasero': 'Close-up of Haizea’s rear hub and disc brake',
     portabultos: 'Close-up of Haizea’s rear rack, mudguard and rear light',
-    'freno-delantero': 'Close-up of Haizea’s front hydraulic disc brake'
+    'freno-delantero': 'Close-up of Haizea’s front hydraulic disc brake',
+    montana: 'Concept render of a Velora mountain bike in Forest green, with suspension fork and knobbly tyres, against a concrete wall',
+    urbana: 'Concept render of a Velora city bike in Forest green, with flat handlebar and disc brakes, by a white wall',
+    pending: 'Image coming soon',
+    pendingAlt: 'Image of {name} coming soon: there is no render of this model yet'
   },
 
   paths: {
@@ -478,5 +484,130 @@ export default {
     qrTitle: 'Campaign links (QR per city)',
     qrLead: 'Each bus shelter carries a QR code with its city, so visits from each one can be measured:',
     note: 'Academic project; Velora Mobility is a fictitious company and all figures are team assumptions.'
+  },
+
+  models: {
+    haizea: { name: 'Haizea', kind: 'Essential urban', price: '€2,099',
+      blurb: 'The everyday urban e-bike: 28″, rear hub motor, lights, mudguards and rack as standard.',
+      services: 'Velora+ Care: €29.90 a month. Also with Velora+ Team (through your employer) and, soon, Velora+ Free.' },
+    bare: { name: 'Bare', kind: 'Premium urban', price: '€3,199',
+      blurb: 'For daily riders who want minimal upkeep: mid-drive motor and belt, no chain.',
+      services: 'Velora+ Care: €32.90 a month. With Velora+ Team, staff can upgrade to Bare for €14.90 + VAT a month through payroll.',
+      page: {
+        eyebrow: 'Bare · premium urban e-bike',
+        title: 'Bare. Calm, no chain.',
+        lead: 'Bare means “calm” in Basque. It is Velora’s premium urban e-bike for people who ride every day and want minimal upkeep: a Gates belt and a Shimano Nexus 5 hub, with no chain to clean or replace.',
+        chips: ['250 W mid-drive · up to 80 Nm', 'Removable ≈ 625 Wh battery', 'Up to 100 km*', 'Gates belt'],
+        specs: [
+          ['Use', 'Premium urban, for everyday riding'],
+          ['Frame and wheels', '28″; low or mid step'],
+          ['Motor', '250 W mid-drive, up to 80 Nm (Bafang M420 class)'],
+          ['Assistance', 'Up to 25 km/h (pedelec)'],
+          ['Battery and range', '≈ 625 Wh, removable; up to 100 km'],
+          ['Drivetrain', 'Gates belt + Shimano Nexus 5 hub'],
+          ['Equipment', 'Suspension seatpost and integrated lights'],
+          ['Anti-theft', 'GPS tracker'],
+          ['Price', '€3,199 (recommended retail price, VAT included)']
+        ],
+        adv: [
+          ['No chain', 'Gates belt and internal hub: no chain to clean or replace.'],
+          ['More range', 'A removable ≈ 625 Wh battery for up to 100 km.'],
+          ['Looked after nearby', 'Built and serviced by a specialist Velora dealer.'],
+          ['Ready for 2027', 'A removable, replaceable battery, as the new EU rule requires.']
+        ]
+      } },
+    tximista: { name: 'Tximista', kind: 'Essential folding', price: '€1,999',
+      blurb: 'A 20″ folding e-bike of up to 18 kg, to combine cycling with the train or metro.',
+      services: 'Velora+ Care: €29.90 a month. Also with Velora+ Team (through your employer) and, soon, Velora+ Free.',
+      page: {
+        eyebrow: 'Tximista · essential folding e-bike',
+        title: 'Tximista. From train to office.',
+        lead: 'Tximista means “lightning” in Basque. It is Velora’s folding e-bike for the first and last mile: fold it, take it on the train or metro and ride on to the door.',
+        chips: ['250 W pedelec', 'Removable ≈ 360 Wh battery', 'Up to 50 km*', '20″ folding · ≤ 18 kg'],
+        specs: [
+          ['Use', 'Folding, to combine with public transport'],
+          ['Frame and wheels', '20″, folding'],
+          ['Weight', 'Up to 18 kg'],
+          ['Motor', '250 W rear hub'],
+          ['Assistance', 'Up to 25 km/h (pedelec)'],
+          ['Battery and range', '≈ 360 Wh, removable; up to 50 km'],
+          ['Drivetrain', '7-speed chain'],
+          ['Anti-theft', 'GPS-ready (tracker with Velora+)'],
+          ['Price', '€1,999 (recommended retail price, VAT included)']
+        ],
+        adv: [
+          ['Takes the train', '20″ folding and up to 18 kg, for the first and last mile.'],
+          ['No trapped parts', 'Standard parts any Velora dealer can replace.'],
+          ['Ready for 2027', 'A removable, replaceable battery, as the new EU rule requires.'],
+          ['Three ways to ride', 'Buy it, get it through Velora+ Team or, soon, rent it with Velora+ Free.']
+        ]
+      } },
+    oinaztu: { name: 'Oinaztu', kind: 'Premium folding', price: '€2,499',
+      blurb: 'Compact fold and up to 16 kg, with a torque sensor, to carry every day on Metro and Cercanías.',
+      services: 'Velora+ Care: €32.90 a month. With Velora+ Team, staff can upgrade to Oinaztu for €8.90 + VAT a month through payroll.',
+      page: {
+        eyebrow: 'Oinaztu · premium folding e-bike',
+        title: 'Oinaztu. Fold and go.',
+        lead: 'Oinaztu means “to flash” in Basque. It is Velora’s premium folding e-bike for people who carry it every day on Metro and Cercanías: a compact fold, up to 16 kg and a torque-sensing motor.',
+        chips: ['250 W with torque sensor', 'Removable ≈ 400 Wh battery', 'Up to 55 km*', 'Compact fold · ≤ 16 kg'],
+        specs: [
+          ['Use', 'Premium folding, to carry every day'],
+          ['Frame and wheels', '20″, compact fold for Metro and Cercanías'],
+          ['Weight', 'Up to 16 kg'],
+          ['Motor', '250 W rear hub with torque sensor'],
+          ['Assistance', 'Up to 25 km/h (pedelec)'],
+          ['Battery and range', '≈ 400 Wh, removable; up to 55 km'],
+          ['Drivetrain', '3-speed internal hub'],
+          ['Brakes', 'Hydraulic disc'],
+          ['Anti-theft', 'GPS tracker'],
+          ['Price', '€2,499 (recommended retail price, VAT included)']
+        ],
+        adv: [
+          ['The lightest', 'Up to 16 kg with a compact fold, to carry every day.'],
+          ['Natural pedalling', 'The torque sensor matches the assistance to how hard you pedal.'],
+          ['Looked after nearby', 'Built and serviced by a specialist Velora dealer.'],
+          ['Ready for 2027', 'A removable, replaceable battery, as the new EU rule requires.']
+        ]
+      } }
+  },
+
+  ebikes: {
+    eyebrow: 'Velora e-bikes',
+    title: 'Four e-bikes, two families.',
+    lead: 'The urban models take their names from the air, the folding ones from lightning. All have a 250 W motor, a removable battery and a Velora workshop nearby.',
+    familyEyebrow: 'Family',
+    families: [
+      ['Urban: door to door.', '28″ wheels and a low or mid-step frame.', ['haizea', 'bare']],
+      ['Folding: from train to office.', '20″ wheels to combine cycling with the train or metro.', ['tximista', 'oinaztu']]
+    ],
+    others: 'Other Velora e-bikes',
+    bikesEyebrow: 'No motor',
+    bikesTitle: 'Looking for a bike without a motor?',
+    bikesLead: 'Velora also designs mountain and city bikes.',
+    bikesCta: 'See Velora bikes'
+  },
+
+  bikes: {
+    eyebrow: 'Velora bikes',
+    title: 'Bikes for every road.',
+    lead: 'We have spent 25 years designing, assembling and distributing bicycles. Besides the e-bikes, the Velora range includes mountain and city bikes, sold through specialist dealers.',
+    cats: [
+      { id: 'mountain', img: 'montana', kind: 'Mountain', title: 'Mountain bikes', text: 'For tracks, trails and weekend rides.', ticks: ['No motor', 'Designed and assembled in the EU', 'Standard, easy-to-repair parts'] },
+      { id: 'city', img: 'urbana', kind: 'City', title: 'City bikes', text: 'For getting around town and leisure rides.', ticks: ['No motor', 'Designed and assembled in the EU', 'Standard, easy-to-repair parts'] }
+    ],
+    note: 'Models, sizes and prices: ask your Velora dealer. The range also includes children’s bikes.',
+    whyEyebrow: 'Why Velora',
+    whyTitle: 'The same bike, looked after nearby.',
+    why: [
+      ['25 years of bikes', 'We have designed, assembled and distributed bicycles for 25 years.'],
+      ['Specialist dealers', 'A specialist shop hands it over and services it, mainly in northern and central Spain.'],
+      ['3-year legal guarantee', 'Like every new bike, it carries the 3-year legal guarantee.'],
+      ['Standard parts', 'No repair depends on a spare only one brand has.']
+    ],
+    ctaEyebrow: 'Find yours',
+    ctaTitle: 'Try it at your dealer.',
+    ctaLead: 'Write to us and we will tell you which Velora dealer is closest.',
+    ctaDealer: 'Find your dealer',
+    ctaEbikes: 'See e-bikes'
   }
 };

@@ -6,7 +6,9 @@ import { renderFooter } from './components/footer.js';
 import { reveal } from './components/reveal.js';
 import { captureUtm } from './state.js';
 import home, { mount as mountHome } from './views/home.js';
-import haizea from './views/haizea.js';
+import { modelPage } from './views/model.js';
+import ebikes from './views/ebikes.js';
+import bikes from './views/bikes.js';
 import tech, { mount as mountTech } from './views/tech.js';
 import plus, { mount as mountPlus, faqJsonLd } from './views/plus.js';
 import business, { mount as mountBusiness } from './views/business.js';
@@ -18,7 +20,9 @@ import privacy from './views/privacy.js';
 import notFound from './views/notfound.js';
 
 const VIEWS = {
-  home: { render: home, mount: mountHome }, haizea: { render: haizea },
+  home: { render: home, mount: mountHome },
+  ebikes: { render: ebikes }, bikes: { render: bikes },
+  ...Object.fromEntries(CONFIG.models.map(k => [k, { render: modelPage(k) }])),
   tech: { render: tech, mount: mountTech }, plus: { render: plus, mount: mountPlus },
   business: { render: business, mount: mountBusiness }, strategy: { render: strategy },
   gallery: { render: gallery, mount: mountGallery }, brand: { render: brand },

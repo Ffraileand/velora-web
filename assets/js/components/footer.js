@@ -6,14 +6,14 @@ import { esc, asset } from './ui.js';
 
 export function renderFooter(t, lang, route) {
   const f = t.footer;
-  const explore = CONFIG.nav.filter(k => k !== 'home').map(k => `<li><a href="${href(k, lang)}">${esc(t.nav[k])}</a></li>`).join('');
+  const explore = CONFIG.nav.map(k => Array.isArray(k) ? k[0] : k).filter(k => k !== 'home').map(k => `<li><a href="${href(k, lang)}">${esc(t.nav[k])}</a></li>`).join('');
   const langs = CONFIG.languages.map(l =>
     `<button type="button" data-lang="${l}" data-href="${translate(route, l)}" aria-pressed="${l === lang}" lang="${l}">${l.toUpperCase()}</button>`).join('');
   return `
   <div class="wrap">
     <div class="cols">
       <div class="lockup">
-        <img src="${asset('img/brand/velora-wordmark-tagline.svg')}" alt="Velora+ · Your city. Your freedom. Zero worries." width="340" height="79" loading="lazy">
+        <img src="${asset('img/brand/velora-name-tagline.svg')}" alt="Velora · Your city. Your freedom. Zero worries." width="340" height="79" loading="lazy">
       </div>
       <div><h2>${esc(f.explore)}</h2><ul>${explore}</ul></div>
       <div><h2>${esc(f.services)}</h2><ul>

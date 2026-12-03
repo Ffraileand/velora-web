@@ -568,3 +568,99 @@ h1:focus, h1[tabindex="-1"]:focus, .confirm:focus { outline: none; }
   .calc-bar .fill, .phone-btn, .path-card, .opt span { transition: none; }
   .phone-msg { animation: none; }
 }
+
+/* ==========================================================================
+   v3: E-bikes drop-down, model pages, conventional bikes
+   ========================================================================== */
+.brand-link img { height: 24px; }
+.main-nav .has-sub { position: relative; }
+.sub-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 0; border-radius: var(--pill);
+  background: transparent; color: var(--on-dark-soft); font: inherit; font-size: .93rem; font-weight: 500; cursor: pointer;
+  transition: color var(--t-fast), background var(--t-fast);
+}
+.sub-btn:hover { color: var(--ivory); background: rgba(245, 243, 235, .08); }
+.has-sub.active > .sub-btn { color: var(--forest); background: var(--ivory); }
+.chev { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform var(--t-fast); }
+.sub-btn[aria-expanded="true"] .chev { transform: translateY(1px) rotate(-135deg); }
+.main-nav .sub {
+  display: none; position: absolute; top: calc(100% + 10px); left: 0; z-index: 60; min-width: 250px;
+  flex-direction: column; gap: 2px; padding: 8px; border-radius: var(--radius-sm);
+  background: var(--ivory); box-shadow: var(--shadow); border: 1px solid var(--line-light);
+}
+.sub-btn[aria-expanded="true"] + .sub { display: flex; }
+.main-nav .sub a { color: var(--forest); border-radius: 8px; padding: 9px 12px; display: grid; gap: 1px; }
+.main-nav .sub a b { font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
+.main-nav .sub a small { font-size: .78rem; color: var(--ink-soft); font-weight: 500; }
+.main-nav .sub a:hover { background: var(--ivory-300); color: var(--forest); }
+.main-nav .sub a[aria-current="page"] { background: var(--forest); color: var(--ivory); }
+.main-nav .sub a[aria-current="page"] small { color: var(--on-dark-soft); }
+.main-nav .sub li:first-child a { border-bottom: 1px solid var(--line-light); border-radius: 8px 8px 0 0; font-weight: 600; }
+.main-nav .sub :focus-visible { outline-color: var(--forest); }
+
+/* 9 nav items: compact spacing on mid-size desktops, mobile menu below 1240px */
+@media (max-width: 1400px) and (min-width: 1241px) {
+  .main-nav a, .sub-btn { padding: 8px 9px; font-size: .9rem; }
+  .site-header .bar { gap: 16px; }
+}
+@media (max-width: 1240px) {
+  .menu-btn { display: inline-grid; place-items: center; }
+  .header-actions .btn { display: none; }
+  .main-nav { position: fixed; inset: var(--header-h) 0 0 0; background: var(--forest); padding: 24px var(--gutter) 40px; transform: translateX(100%); visibility: hidden; transition: transform var(--t) var(--ease), visibility var(--t); overflow-y: auto; margin-left: 0; }
+  .main-nav.open { transform: none; visibility: visible; }
+  .main-nav ul { flex-direction: column; gap: 2px; }
+  .main-nav > ul > li > a, .sub-btn { font-family: var(--font-display); font-size: 1.7rem; font-weight: 500; padding: 12px 4px; border-radius: 0; border-bottom: 1px solid var(--line-dark); color: var(--ivory); width: 100%; justify-content: space-between; display: flex; }
+  .main-nav a[aria-current="page"], .has-sub.active > .sub-btn { background: transparent; color: var(--lime); }
+  .main-nav .nav-cta { display: block; margin-top: 28px; }
+  .header-actions { margin-left: auto; }
+  .main-nav .sub { position: static; box-shadow: none; border: 0; background: transparent; padding: 4px 0 12px 14px; min-width: 0; }
+  .main-nav .sub a { color: var(--ivory); padding: 10px 8px; font-family: var(--font-body); font-size: 1.05rem; border-bottom: 0; }
+  .main-nav .sub a small { color: var(--on-dark-soft); }
+  .main-nav .sub a:hover { background: rgba(245,243,235,.08); color: var(--ivory); }
+  .main-nav .sub a[aria-current="page"] { background: transparent; color: var(--lime); }
+  .main-nav .sub li:first-child a { border-bottom: 1px solid var(--line-dark); border-radius: 0; }
+  .main-nav .sub :focus-visible { outline-color: var(--lime); }
+}
+@media (min-width: 1241px) { .main-nav .nav-cta { display: none; } }
+
+/* Model cards (e-bikes overview, conventional bikes) */
+.models { align-items: stretch; }
+.model-card { display: grid; grid-template-rows: auto 1fr; background: #fff; border: 1px solid var(--line-light); border-radius: var(--radius); overflow: hidden; }
+.model-card .render { gap: 0; position: relative; }
+.model-card .render img { border-radius: 0; aspect-ratio: 4 / 3; object-fit: cover; }
+.model-card .render figcaption { position: absolute; left: 14px; bottom: 14px; background: rgba(245,243,235,.92); padding: 6px 10px; border-radius: var(--pill); color: var(--forest); }
+.model-link { display: block; text-decoration: none; }
+.model-body { display: grid; gap: 10px; align-content: start; padding: clamp(18px, 2.4vw, 28px); }
+.model-body .badge { justify-self: start; font-size: .68rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; background: var(--ivory-300); color: var(--forest); padding: 6px 10px; border-radius: var(--pill); }
+.model-body h3, .model-body .h3 { font-size: var(--fs-h3); }
+.model-body h3 a { color: var(--forest); text-decoration: none; }
+.model-body h3 a:hover { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; }
+.model-price { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin-top: 4px; }
+.model-price strong { font-family: var(--font-display); font-size: 1.6rem; color: var(--forest); }
+.model-price span { font-size: var(--fs-small); color: var(--ink-soft); }
+
+/* Placeholder for models without a render yet (clearly labelled) */
+.pending-art { aspect-ratio: 4 / 3; display: grid; place-content: center; justify-items: center; gap: 6px; background: var(--forest); color: var(--ivory); border-radius: var(--radius); position: relative; overflow: hidden; }
+.model-card .pending-art { border-radius: 0; }
+.pending-plus { position: absolute; inset: 0; background: linear-gradient(var(--lime), var(--lime)) 78% 0 / 22px 100% no-repeat, linear-gradient(rgba(245,243,235,.12), rgba(245,243,235,.12)) 0 62% / 100% 22px no-repeat; }
+.pending-name { position: relative; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); letter-spacing: -.02em; }
+.pending-kind { position: relative; font-size: .74rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--lime); }
+.render.pending figcaption { color: var(--forest-500); }
+
+/* Links to the other models */
+.model-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 32px; }
+.model-switch > span { font-size: .74rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--forest-500); margin-right: 6px; }
+.model-switch a { display: inline-flex; gap: 8px; align-items: baseline; padding: 10px 16px; border-radius: var(--pill); border: 1.5px solid var(--line-light); color: var(--forest); font-weight: 600; text-decoration: none; }
+.model-switch a small { font-weight: 500; color: var(--ink-soft); }
+.model-switch a:hover { border-color: var(--forest); background: var(--lime); }
+.range th[scope="col"] a { color: inherit; text-decoration: none; }
+.range th[scope="col"] a:hover { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; }
+.ranges { margin-top: clamp(24px, 3vw, 40px); }
+.range-link { display: grid; gap: 6px; padding: clamp(20px, 2.6vw, 30px); border-radius: var(--radius); background: var(--forest); color: var(--ivory); text-decoration: none; box-shadow: inset 6px 0 0 var(--lime); transition: transform var(--t-fast); }
+.range-link:hover { transform: translateY(-2px); }
+.range-link .k { font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--lime); }
+.range-link strong { font-family: var(--font-display); font-size: var(--fs-h3); }
+.range-link span:last-child { color: var(--on-dark-soft); }
+.range-link:focus-visible { outline-color: var(--forest); }
+@media (prefers-reduced-motion: reduce) { .range-link { transition: none; } }
+.main-nav a, .sub-btn { white-space: nowrap; }

@@ -4,14 +4,15 @@ import { productImg } from '../components/media.js';
 // Gallery items. Bicycle images are concept renders (WebP).
 function items(t, lang) {
   const g = t.gallery.items;
-  const render = (name, size = '') => ({ cat: name === 'side' ? 'bike' : 'detail', size, label: name === 'side' ? g.side : g[name], html: productImg(name, t), render: true });
+  const render = (name, size = '', cat = 'detail') => ({ cat: name === 'side' ? 'bike' : cat, size, label: name === 'side' ? g.side : g[name], html: productImg(name, t), render: true });
   return [
     render('side', 'wide'),
+    render('montana', '', 'bike'), render('urbana', '', 'bike'),
     render('bateria'), render('manillar'), render('transmision'),
     render('buje-trasero'), render('portabultos'), render('freno-delantero'),
     { cat: 'campaign', size: 'tall', label: g.poster, img: asset(`img/campaign/marquesina-haizea-${lang}.jpg`), w: 900, h: 1329, alt: g.poster },
     { cat: 'campaign', size: 'tall', label: g.street, img: asset(`img/campaign/marquesina-instalada-${lang}.jpg`), w: 996, h: 1548, alt: t.home.streetAlt },
-    { cat: 'brand', dark: true, contain: true, label: g.wordmark, img: asset('img/brand/velora-wordmark.svg'), w: 580, h: 112, alt: 'Velora+' },
+    { cat: 'brand', dark: true, contain: true, label: g.wordmark, img: asset('img/brand/velora-name.svg'), w: 462, h: 112, alt: 'Velora' },
     { cat: 'brand', contain: true, label: g.icon, img: asset('img/brand/velora-icon.svg'), w: 142, h: 142, alt: 'Velora+' },
     { cat: 'brand', dark: true, contain: true, label: g.app, img: asset('img/brand/velora-app-icon.svg'), w: 150, h: 150, alt: 'Velora+' }
   ];

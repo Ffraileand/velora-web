@@ -49,6 +49,10 @@ ${pathSwitch(t, lang, getPath())}
         <p class="foot"><a class="text-link" href="${href(w.to, lang)}">${esc(w.link)}</a></p>
       </article>`).join('')}
     </div>
+    <div class="grid grid-2 ranges reveal">
+      <a class="range-link" href="${href('ebikes', lang)}"><span class="k">${esc(h.rangeE[0])}</span><strong>${esc(h.rangeE[1])}</strong><span>${esc(h.rangeE[2])}</span></a>
+      <a class="range-link" href="${href('bikes', lang)}"><span class="k">${esc(h.rangeB[0])}</span><strong>${esc(h.rangeB[1])}</strong><span>${esc(h.rangeB[2])}</span></a>
+    </div>
   </div>
 </section>
 

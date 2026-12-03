@@ -3,20 +3,25 @@
 // objetivos de diseño pendientes de validación en pruebas.
 export default {
   meta: {
-    site: 'Velora+',
-    description: 'Velora+: Haizea, la e-bike urbana de Velora, y los servicios Velora+ Care, Team y Free. Un taller Velora cercano, reparación o sustitución en 48 h, robo cubierto y una cuota conocida.',
+    site: 'Velora',
+    description: 'Velora: e-bikes urbanas y plegables, bicis de montaña y urbanas, y los servicios Velora+ Care, Team y Free. Un taller Velora cercano, reparación o sustitución en 48 h, robo cubierto y una cuota conocida.',
     titles: {
-      home: 'Velora+ · Haizea, la e-bike urbana que no te deja tirado',
-      haizea: 'Haizea · e-bike urbana · Velora+',
-      tech: 'Diseño y tecnología · Velora+',
+      home: 'Velora · Haizea, la e-bike urbana que no te deja tirado',
+      haizea: 'Haizea · e-bike urbana · Velora',
+      tech: 'Diseño y tecnología · Velora',
       plus: 'Servicios Velora+ · Care, Team y Free',
-      gallery: 'Galería · Velora+',
-      brand: 'Nuestra marca · Velora+',
-      contact: 'Contacto y prueba · Velora+',
+      gallery: 'Galería · Velora',
+      brand: 'Nuestra marca · Velora',
+      contact: 'Contacto y prueba · Velora',
       business: 'Empresas · Velora+ Team y Ley 9/2025',
-      strategy: 'Estrategia de marketing · Velora+',
-      privacy: 'Privacidad · Velora+',
-      notFound: 'Página no encontrada · Velora+'
+      strategy: 'Estrategia de marketing · Velora',
+      privacy: 'Privacidad · Velora',
+      ebikes: 'E-bikes Velora · Haizea, Bare, Tximista y Oinaztu',
+      bare: 'Bare · e-bike urbana premium · Velora',
+      tximista: 'Tximista · e-bike plegable · Velora',
+      oinaztu: 'Oinaztu · e-bike plegable premium · Velora',
+      bikes: 'Bicis de montaña y urbanas · Velora',
+      notFound: 'Página no encontrada · Velora'
     }
   },
   common: {
@@ -35,9 +40,11 @@ export default {
     next: 'Siguiente',
     sticky: 'Pide tu prueba'
   },
-  nav: { home: 'Inicio', haizea: 'Haizea', tech: 'Diseño y tecnología', plus: 'Velora+', gallery: 'Galería', brand: 'Nuestra marca', business: 'Empresas', contact: 'Contacto', strategy: 'Estrategia de marketing' },
+  nav: { home: 'Inicio', ebikes: 'E-bikes', allEbikes: 'Todas las e-bikes', haizea: 'Haizea', bare: 'Bare', tximista: 'Tximista', oinaztu: 'Oinaztu', bikes: 'Bicis', tech: 'Tecnología', plus: 'Velora+', gallery: 'Galería', brand: 'Nuestra marca', business: 'Empresas', contact: 'Contacto', strategy: 'Estrategia de marketing' },
 
   home: {
+    rangeE: ['E-bikes Velora', 'Haizea, Bare, Tximista y Oinaztu', 'Urbanas y plegables, con motor de 250 W →'],
+    rangeB: ['Bicis Velora', 'Montaña y urbanas', 'Sin motor, en tu distribuidor Velora →'],
     eyebrow: 'Nueva Haizea · e-bike urbana',
     title: ['Tus 7 km,', 'sin sudar.'],
     lead: 'Haizea es la e-bike urbana de Velora. Puedes comprarla, alquilarla o conseguirla a través de tu empresa, y un taller Velora cercano se encarga de que siga rodando.',
@@ -219,6 +226,8 @@ export default {
       drivetrain: 'Transmisión de 7 velocidades',
       cockpit: 'Manillar, pantalla y luz',
       rack: 'Portabultos y luz trasera',
+      montana: 'Bici de montaña',
+      urbana: 'Bici urbana',
       poster: 'Marquesina de lanzamiento',
       street: 'Instalada en una parada',
       wordmark: 'Logotipo horizontal',
@@ -234,7 +243,7 @@ export default {
     whoEyebrow: 'Quiénes somos',
     whoTitle: 'Una marca para la bici y otra para el servicio.',
     who: [
-      ['Velora', 'Da nombre a las cuatro bicis y lleva consigo 25 años de confianza.'],
+      ['Velora', 'Da nombre a las bicis (e-bikes y gama convencional) y lleva consigo 25 años de confianza.'],
       ['Velora+', 'Da nombre solo a los servicios: el «+» es la capa de servicio, vendida por los mismos distribuidores.']
     ],
     propEyebrow: 'Propuesta de valor',
@@ -248,14 +257,7 @@ export default {
     ],
     namesEyebrow: 'Nombres del norte',
     namesTitle: 'Cuatro nombres en euskera.',
-    names: [['Haizea', '«el viento»'], ['Bare', '«calma»'], ['Tximista', '«rayo»'], ['Oinaztu', '«destellar»']],
-    idEyebrow: 'Identidad visual',
-    idTitle: 'Logotipo, color y tipografía.',
-    tagline: 'Your city. Your freedom. Zero worries.',
-    taglineEs: 'Tu ciudad. Tu libertad. Cero preocupaciones.',
-    logos: ['Logotipo horizontal', 'Icono', 'Icono de app'],
-    palette: [['Forest', '#123D32'], ['Ivory', '#F5F3EB'], ['Lime', '#C7F36B']],
-    type: [['Poppins', 'Titulares y logotipo'], ['Inter', 'Textos e interfaz']]
+    names: [['Haizea', '«el viento»'], ['Bare', '«calma»'], ['Tximista', '«rayo»'], ['Oinaztu', '«destellar»']]
   },
 
   contact: {
@@ -314,7 +316,11 @@ export default {
     transmision: 'Detalle de la transmisión y los pedales de Haizea',
     'buje-trasero': 'Detalle del buje trasero y el disco de freno de Haizea',
     portabultos: 'Detalle del portabultos, el guardabarros y la luz trasera de Haizea',
-    'freno-delantero': 'Detalle del freno de disco hidráulico delantero de Haizea'
+    'freno-delantero': 'Detalle del freno de disco hidráulico delantero de Haizea',
+    montana: 'Render conceptual de una bici de montaña Velora en verde Forest, con horquilla de suspensión y neumáticos de tacos, sobre fondo de hormigón',
+    urbana: 'Render conceptual de una bici urbana Velora en verde Forest, de manillar plano y frenos de disco, junto a una pared blanca',
+    pending: 'Imagen pendiente',
+    pendingAlt: 'Imagen pendiente de {name}: todavía no hay render de este modelo'
   },
 
   paths: {
@@ -478,5 +484,130 @@ export default {
     qrTitle: 'Enlaces de la campaña (QR por ciudad)',
     qrLead: 'Cada marquesina lleva un QR con su ciudad, para medir las visitas que llegan de cada una:',
     note: 'Proyecto académico; Velora Mobility es una empresa ficticia y las cifras son supuestos del equipo.'
+  },
+
+  models: {
+    haizea: { name: 'Haizea', kind: 'Urbana esencial', price: '2.099 €',
+      blurb: 'La urbana para el día a día: 28″, motor en el buje trasero, luces, guardabarros y portabultos de serie.',
+      services: 'Velora+ Care: 29,90 €/mes. También con Velora+ Team (a través de tu empresa) y, próximamente, Velora+ Free.' },
+    bare: { name: 'Bare', kind: 'Urbana premium', price: '3.199 €',
+      blurb: 'Para quien pedalea a diario y quiere el mínimo mantenimiento: motor central y correa, sin cadena.',
+      services: 'Velora+ Care: 32,90 €/mes. Con Velora+ Team, la plantilla puede pasar a Bare por 14,90 € + IVA al mes en nómina.',
+      page: {
+        eyebrow: 'Bare · e-bike urbana premium',
+        title: 'Bare. Calma, sin cadena.',
+        lead: 'Bare significa «calma» en euskera. Es la urbana premium de Velora para quien pedalea cada día y quiere el mínimo mantenimiento: correa Gates y buje Shimano Nexus 5, sin cadena que limpiar ni cambiar.',
+        chips: ['Motor central 250 W · hasta 80 Nm', 'Batería extraíble ≈ 625 Wh', 'Hasta 100 km*', 'Correa Gates'],
+        specs: [
+          ['Uso', 'Urbana premium, para el día a día'],
+          ['Cuadro y ruedas', '28″; paso bajo o medio'],
+          ['Motor', 'Central de 250 W, hasta 80 Nm (clase Bafang M420)'],
+          ['Asistencia', 'Hasta 25 km/h (pedelec)'],
+          ['Batería y autonomía', '≈ 625 Wh, extraíble; hasta 100 km'],
+          ['Transmisión', 'Correa Gates + buje Shimano Nexus 5'],
+          ['Equipamiento', 'Tija con suspensión y luces integradas'],
+          ['Antirrobo', 'Localizador GPS'],
+          ['Precio', '3.199 € (PVP recomendado, IVA incluido)']
+        ],
+        adv: [
+          ['Sin cadena', 'Correa Gates y buje interno: no hay cadena que limpiar ni cambiar.'],
+          ['Más autonomía', 'Batería de ≈ 625 Wh, extraíble, para hasta 100 km.'],
+          ['Cuidada cerca de casa', 'La monta y la revisa un distribuidor especializado Velora.'],
+          ['Lista para 2027', 'Batería extraíble y sustituible, como pide la nueva norma europea.']
+        ]
+      } },
+    tximista: { name: 'Tximista', kind: 'Plegable esencial', price: '1.999 €',
+      blurb: 'Plegable de 20″ y hasta 18 kg, para combinar la bici con el tren o el metro.',
+      services: 'Velora+ Care: 29,90 €/mes. También con Velora+ Team (a través de tu empresa) y, próximamente, Velora+ Free.',
+      page: {
+        eyebrow: 'Tximista · e-bike plegable esencial',
+        title: 'Tximista. Del tren a la oficina.',
+        lead: 'Tximista significa «rayo» en euskera. Es la plegable de Velora para el primer y el último kilómetro: la pliegas, la subes al tren o al metro y sigues pedaleando hasta la puerta.',
+        chips: ['Pedelec 250 W', 'Batería extraíble ≈ 360 Wh', 'Hasta 50 km*', 'Plegable 20″ · ≤ 18 kg'],
+        specs: [
+          ['Uso', 'Plegable, para combinar con el transporte público'],
+          ['Cuadro y ruedas', '20″, plegable'],
+          ['Peso', 'Hasta 18 kg'],
+          ['Motor', 'Buje trasero de 250 W'],
+          ['Asistencia', 'Hasta 25 km/h (pedelec)'],
+          ['Batería y autonomía', '≈ 360 Wh, extraíble; hasta 50 km'],
+          ['Transmisión', 'Cadena de 7 velocidades'],
+          ['Antirrobo', 'Preparada para GPS (localizador con Velora+)'],
+          ['Precio', '1.999 € (PVP recomendado, IVA incluido)']
+        ],
+        adv: [
+          ['Sube al tren', 'Plegable de 20″ y hasta 18 kg, para el primer y el último kilómetro.'],
+          ['Sin piezas atrapadas', 'Piezas estándar que cualquier distribuidor Velora puede cambiar.'],
+          ['Lista para 2027', 'Batería extraíble y sustituible, como pide la nueva norma europea.'],
+          ['Tres formas de tenerla', 'Cómprala, consíguela con Velora+ Team o, próximamente, alquílala con Velora+ Free.']
+        ]
+      } },
+    oinaztu: { name: 'Oinaztu', kind: 'Plegable premium', price: '2.499 €',
+      blurb: 'Plegado compacto y hasta 16 kg, con sensor de par, para llevarla cada día en Metro y Cercanías.',
+      services: 'Velora+ Care: 32,90 €/mes. Con Velora+ Team, la plantilla puede pasar a Oinaztu por 8,90 € + IVA al mes en nómina.',
+      page: {
+        eyebrow: 'Oinaztu · e-bike plegable premium',
+        title: 'Oinaztu. Plegar y seguir.',
+        lead: 'Oinaztu significa «destellar» en euskera. Es la plegable premium de Velora, para quien la lleva cada día en Metro y Cercanías: plegado compacto, hasta 16 kg y motor con sensor de par.',
+        chips: ['250 W con sensor de par', 'Batería extraíble ≈ 400 Wh', 'Hasta 55 km*', 'Plegado compacto · ≤ 16 kg'],
+        specs: [
+          ['Uso', 'Plegable premium, para llevarla cada día'],
+          ['Cuadro y ruedas', '20″, plegado compacto para Metro y Cercanías'],
+          ['Peso', 'Hasta 16 kg'],
+          ['Motor', 'Buje trasero de 250 W con sensor de par'],
+          ['Asistencia', 'Hasta 25 km/h (pedelec)'],
+          ['Batería y autonomía', '≈ 400 Wh, extraíble; hasta 55 km'],
+          ['Transmisión', 'Buje interno de 3 velocidades'],
+          ['Frenos', 'Disco hidráulico'],
+          ['Antirrobo', 'Localizador GPS'],
+          ['Precio', '2.499 € (PVP recomendado, IVA incluido)']
+        ],
+        adv: [
+          ['La más ligera', 'Hasta 16 kg y plegado compacto, para subirla cada día.'],
+          ['Pedaleo natural', 'El sensor de par ajusta la ayuda a la fuerza con la que pedaleas.'],
+          ['Cuidada cerca de casa', 'La monta y la revisa un distribuidor especializado Velora.'],
+          ['Lista para 2027', 'Batería extraíble y sustituible, como pide la nueva norma europea.']
+        ]
+      } }
+  },
+
+  ebikes: {
+    eyebrow: 'E-bikes Velora',
+    title: 'Cuatro e-bikes, dos familias.',
+    lead: 'Las urbanas llevan nombres del aire y las plegables, del rayo. Todas tienen motor de 250 W, batería extraíble y un taller Velora cerca.',
+    familyEyebrow: 'Familia',
+    families: [
+      ['Urbanas: de puerta a puerta.', 'Ruedas de 28″ y cuadro de paso bajo o medio.', ['haizea', 'bare']],
+      ['Plegables: del tren a la oficina.', 'Ruedas de 20″ para combinar la bici con el tren o el metro.', ['tximista', 'oinaztu']]
+    ],
+    others: 'Otras e-bikes Velora',
+    bikesEyebrow: 'Sin motor',
+    bikesTitle: '¿Buscas una bici sin motor?',
+    bikesLead: 'Velora también diseña bicis de montaña y urbanas.',
+    bikesCta: 'Ver bicis Velora'
+  },
+
+  bikes: {
+    eyebrow: 'Bicis Velora',
+    title: 'Bicis para cada camino.',
+    lead: 'Llevamos 25 años diseñando, montando y distribuyendo bicicletas. Además de las e-bikes, la gama Velora incluye bicis de montaña y urbanas, a la venta en distribuidores especializados.',
+    cats: [
+      { id: 'montana', img: 'montana', kind: 'Montaña', title: 'Bicis de montaña', text: 'Para pistas, senderos y salidas de fin de semana.', ticks: ['Sin motor', 'Diseño y montaje en la UE', 'Piezas estándar, fáciles de reparar'] },
+      { id: 'urbana', img: 'urbana', kind: 'Urbana', title: 'Bicis urbanas', text: 'Para moverte por la ciudad y pasear.', ticks: ['Sin motor', 'Diseño y montaje en la UE', 'Piezas estándar, fáciles de reparar'] }
+    ],
+    note: 'Modelos, tallas y precios: consúltalos en tu distribuidor Velora. La gama también incluye bicis infantiles.',
+    whyEyebrow: 'Por qué Velora',
+    whyTitle: 'La misma bici, cuidada cerca.',
+    why: [
+      ['25 años haciendo bicis', 'Diseñamos, montamos y distribuimos bicicletas desde hace 25 años.'],
+      ['Distribuidores especializados', 'Te la entrega y la revisa una tienda especializada, sobre todo en el norte y el centro de España.'],
+      ['Garantía legal de 3 años', 'Como toda bici nueva, con la garantía legal de 3 años.'],
+      ['Piezas estándar', 'Ninguna reparación depende de un repuesto que solo tiene una marca.']
+    ],
+    ctaEyebrow: 'Encuentra la tuya',
+    ctaTitle: 'Pruébala en tu distribuidor.',
+    ctaLead: 'Escríbenos y te decimos qué distribuidor Velora te queda más cerca.',
+    ctaDealer: 'Encuentra tu distribuidor',
+    ctaEbikes: 'Ver e-bikes'
   }
 };
