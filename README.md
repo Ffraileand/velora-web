@@ -118,6 +118,9 @@ En `campaign/`:
 | `velora-haizea-marquesina-es.jpg` / `-en.jpg` | 2400 px, para presentaciones |
 | `velora-haizea-marquesina-es.svg` / `-en.svg` | Fuente editable |
 | `velora-marquesina-instalada-es.png` / `-en.png` | Montaje fotográfico: la marquesina instalada en una parada real |
+| `velora-qr-web.pdf` | Hoja A4 con el código QR a la web |
+
+La marquesina lleva un código QR (abajo a la derecha) en lugar de la dirección: abre la portada con `utm_source=marquesina&utm_campaign=haizea_lanzamiento`.
 | `brand/` | Logotipos vectoriales extraídos del *Brand Identity* (sin modificar) |
 
 El diseño combina las referencias de campaña aportadas: el escenario oscuro con foco de luz y reflejo en el suelo de los banners de producto, el marco, la cinta y los medallones de los carteles clásicos de bicicletas, el bloque de precio y la descripción de los folletos de oferta, y algún trazo a mano. Todo va en los colores y la tipografía de Velora+. Antes de imprimir, la imprenta debe confirmar las sangrías y el formato exacto del soporte.
