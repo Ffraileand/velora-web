@@ -1,6 +1,8 @@
 import { href } from '../router.js';
-import { esc, eyebrow, head, btn, ticks, provTag, asset } from '../components/ui.js';
-import { bikeSVG } from '../art/bike.js';
+import { esc, eyebrow, head, btn, ticks, asset } from '../components/ui.js';
+import { productFigure } from '../components/media.js';
+import { calculatorHTML, mountCalculator } from '../components/calculator.js';
+import { getPath, setPath } from '../state.js';
 
 export default function home(t, lang) {
   const h = t.home;
@@ -8,20 +10,9 @@ export default function home(t, lang) {
 <section class="hero" aria-labelledby="hero-title">
   <div class="plus-v" aria-hidden="true"></div>
   <div class="wrap hero-grid">
-    <div class="hero-copy">
-      ${eyebrow(h.eyebrow)}
-      <h1 id="hero-title" tabindex="-1" style="margin-top:18px">${h.title.map((l, i) => `<span style="display:block"${i ? ' class="accent-line"' : ''}>${esc(l)}</span>`).join('')}</h1>
-      <p class="lead">${esc(h.lead)}</p>
-      <div class="btn-row">
-        ${btn(h.ctaPrimary, href('haizea', lang))}
-        ${btn(h.ctaSecondary, href('contact', lang, 'tipo=prueba'), 'btn-ghost')}
-      </div>
-      <p class="hero-meta"><strong>${esc(h.price)}</strong><span>${esc(h.priceNote)}</span><span style="flex-basis:100%">${esc(h.careNote)}</span></p>
-    </div>
-    <div class="hero-art roll">
-      ${bikeSVG({ scheme: 'dark', label: t.common.provAlt })}
-      <div class="shadow" aria-hidden="true"></div>
-      ${provTag(t.common.prov)}
+    <div class="hero-copy">${heroCopy(t, lang, getPath())}</div>
+    <div class="hero-art">
+      ${productFigure('side', t, { eager: true, figCls: 'hero-render' })}
     </div>
   </div>
   <div class="plus-h">
@@ -33,6 +24,8 @@ export default function home(t, lang) {
     </div>
   </div>
 </section>
+
+${pathSwitch(t, lang, getPath())}
 
 <section class="section dark">
   <div class="wrap">
@@ -58,6 +51,8 @@ export default function home(t, lang) {
     </div>
   </div>
 </section>
+
+${calculatorHTML(t, lang)}
 
 <section class="section sand">
   <div class="wrap">
@@ -92,8 +87,65 @@ export default function home(t, lang) {
     <div class="panel reveal">
       <h2>${esc(h.bandBiz[0])}</h2>
       <p class="lead">${esc(h.bandBiz[1])}</p>
-      <div>${btn(h.bandBiz[2], href('contact', lang, 'tipo=empresas'), 'btn-ghost')}</div>
+      <div>${btn(h.bandBiz[2], href('business', lang), 'btn-ghost')}</div>
     </div>
   </div>
 </section>`;
+}
+
+
+// Hero copy for the chosen path; "Tus 7 km, sin sudar" stays the default.
+function heroCopy(t, lang, path) {
+  const p = t.paths[path === 'business' ? 'business' : 'individual'];
+  const h = t.home;
+  const price = path === 'business'
+    ? `<strong>${esc(p.price)}</strong><span>${esc(p.priceNote)}</span>`
+    : `<strong>${esc(h.price)}</strong><span>${esc(h.priceNote)}</span><span style="flex-basis:100%">${esc(h.careNote)}</span>`;
+  return `
+      ${eyebrow(p.eyebrow)}
+      <h1 id="hero-title" tabindex="-1">${p.title.map(l => `<span style="display:block">${esc(l)}</span>`).join('')}</h1>
+      <p class="lead">${esc(p.lead)}</p>
+      <div class="btn-row">
+        ${btn(p.cta1[0], href(p.cta1[1], lang, p.cta1[2]))}
+        ${btn(p.cta2[0], href(p.cta2[1], lang, p.cta2[2]), 'btn-ghost')}
+      </div>
+      <p class="hero-meta">${price}</p>`;
+}
+
+function pathSwitch(t, lang, path) {
+  const P = t.paths;
+  const card = key => {
+    const p = P[key];
+    return `
+      <div class="path-card${path === key ? ' on' : ''}">
+        <button type="button" class="path-btn" data-path="${key}" aria-pressed="${path === key}">
+          <span class="path-title">${esc(p.label)}</span>
+          <span class="path-desc">${esc(p.desc)}</span>
+          <span class="path-chosen" aria-hidden="true">${esc(P.chosen)}</span>
+        </button>
+        <ol class="path-steps">${p.steps.map(([l, k, q]) => `<li><a href="${href(k, lang, q)}">${esc(l)}</a></li>`).join('')}</ol>
+      </div>`;
+  };
+  return `
+<section class="section tight paths" aria-labelledby="paths-title">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:28px">${eyebrow(P.eyebrow)}<h2 id="paths-title">${esc(P.title)}</h2></div>
+    <div class="grid grid-2">${card('individual')}${card('business')}</div>
+  </div>
+</section>`;
+}
+
+export function mount(root, t, lang) {
+  mountCalculator(root, t, lang);
+  root.querySelectorAll('.path-btn').forEach(b => b.addEventListener('click', () => {
+    const key = b.dataset.path;
+    setPath(key);
+    root.querySelectorAll('.path-btn').forEach(x => {
+      const on = x === b;
+      x.setAttribute('aria-pressed', String(on));
+      x.closest('.path-card').classList.toggle('on', on);
+    });
+    root.querySelector('.hero-copy').innerHTML = heroCopy(t, lang, key);
+    root.querySelector('.hero').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
 }

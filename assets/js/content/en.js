@@ -13,6 +13,8 @@ export default {
       gallery: 'Gallery · Velora+',
       brand: 'Our brand · Velora+',
       contact: 'Contact and test ride · Velora+',
+      business: 'Employers · Velora+ Team and Ley 9/2025',
+      strategy: 'Marketing strategy · Velora+',
       privacy: 'Privacy · Velora+',
       notFound: 'Page not found · Velora+'
     }
@@ -23,8 +25,6 @@ export default {
     mainNav: 'Main navigation',
     langLabel: 'Language',
     cta: 'Try Haizea',
-    prov: 'Provisional image',
-    provAlt: 'Provisional illustration of a generic urban e-bike (not a photo of Haizea)',
     targets: '* Design targets, to be validated in testing.',
     vatIncl: 'VAT included',
     rrp: 'Recommended retail price, VAT included',
@@ -32,9 +32,10 @@ export default {
     more: 'Learn more',
     close: 'Close',
     prev: 'Previous',
-    next: 'Next'
+    next: 'Next',
+    sticky: 'Book a test ride'
   },
-  nav: { home: 'Home', haizea: 'Haizea', tech: 'Design & technology', plus: 'Velora+', gallery: 'Gallery', brand: 'Our brand', contact: 'Contact' },
+  nav: { home: 'Home', haizea: 'Haizea', tech: 'Design & technology', plus: 'Velora+', gallery: 'Gallery', brand: 'Our brand', business: 'Business', contact: 'Contact', strategy: 'Marketing strategy' },
 
   home: {
     eyebrow: 'New Haizea · urban e-bike',
@@ -202,9 +203,15 @@ export default {
   gallery: {
     eyebrow: 'Gallery',
     title: 'Haizea, up close.',
-    lead: 'Product views, component details and the launch campaign. The bicycle images are provisional illustrations until product photography is available.',
+    lead: 'Product views, component details and the launch campaign. The bicycle images are concept renders.',
     filters: { all: 'All', bike: 'Bicycle', detail: 'Details', campaign: 'Campaign', brand: 'Brand' },
     items: {
+      bateria: 'Removable battery',
+      manillar: 'Handlebar and stem',
+      transmision: 'Drivetrain and pedals',
+      'buje-trasero': 'Rear hub and disc brake',
+      portabultos: 'Rack and rear light',
+      'freno-delantero': 'Front disc brake',
       side: 'Side view',
       sideDark: 'Side view on Forest',
       hub: 'Rear hub motor',
@@ -279,15 +286,12 @@ export default {
   privacy: {
     eyebrow: 'Legal',
     title: 'Privacy policy',
-    lead: 'Provisional text, pending legal review before final publication.',
+    lead: 'The forms on this site are an academic demo: they send and store no data.',
     blocks: [
-      ['Controller', 'Velora Mobility, S.L. The controller’s contact details will be completed before final publication.'],
-      ['What data we process', 'The data you give us in the forms: name, email and, if you provide them, phone, company, city and message.'],
-      ['Why', 'To answer your request, arrange a test ride with a Velora workshop or send you the information you ask for.'],
-      ['Legal basis', 'Your consent, which you can withdraw at any time.'],
-      ['Retention', 'For as long as needed to deal with your request.'],
-      ['Your rights', 'Access, rectification, erasure, objection, restriction and portability, and the right to complain to the Spanish Data Protection Agency (AEPD).'],
-      ['Cookies', 'This site uses no cookies. It only stores your chosen language in your browser.']
+      ['Controller', 'Velora Mobility, S.L., a fictitious company created for an MBA academic project.'],
+      ['What data we process', 'None. The forms check that the fields are filled in correctly and show a confirmation, but they do not send or store any data.'],
+      ['In a real version', 'Data would be used only to answer your request, with your consent, and you could exercise your rights of access, rectification, erasure, objection, restriction and portability, and complain to the Spanish Data Protection Agency (AEPD).'],
+      ['Cookies', 'This site uses no cookies. It only stores your chosen language in your browser and, during the visit, the path chosen on the home page and the campaign source.']
     ]
   },
 
@@ -295,9 +299,184 @@ export default {
     explore: 'Explore', services: 'Services', lang: 'Language',
     care: 'Velora+ Care', team: 'Velora+ Team', free: 'Velora+ Free',
     rights: 'Velora Mobility, S.L.',
-    provNote: 'Product images are provisional illustrations.',
+    provNote: 'Product images: concept renders.',
+    strategy: 'Marketing strategy',
     privacy: 'Privacy'
   },
 
-  notFound: { title: 'This page doesn’t exist.', lead: 'The link may be wrong or the page may have moved.', back: 'Back to home' }
+  notFound: { title: 'This page doesn’t exist.', lead: 'The link may be wrong or the page may have moved.', back: 'Back to home' },
+
+  media: {
+    caption: 'Concept render',
+    side: 'Concept render of Haizea, a step-through urban e-bike in Forest green with Lime details, mudguards and rear rack, side view',
+    bateria: 'Close-up of Haizea’s removable battery in the down tube',
+    manillar: 'Close-up of Haizea’s handlebar and stem',
+    transmision: 'Close-up of Haizea’s drivetrain and pedals',
+    'buje-trasero': 'Close-up of Haizea’s rear hub and disc brake',
+    portabultos: 'Close-up of Haizea’s rear rack, mudguard and rear light',
+    'freno-delantero': 'Close-up of Haizea’s front hydraulic disc brake'
+  },
+
+  paths: {
+    eyebrow: 'Choose your path',
+    title: 'How will you use Velora?',
+    individual: {
+      label: 'I ride to work', desc: 'For people who ride every working day.',
+      steps: [['Meet Haizea', 'haizea', ''], ['Try it on your route', 'contact', 'tipo=prueba'], ['Choose Velora+ Care or Free', 'plus', '']],
+      eyebrow: 'New Haizea · urban e-bike', title: ['Your 7 km,', 'no sweat.'],
+      lead: 'Haizea is Velora’s urban e-bike. Buy it, rent it or get it through work, and a nearby Velora workshop keeps it on the road.',
+      cta1: ['Discover Haizea', 'haizea', ''], cta2: ['Book a test ride', 'contact', 'tipo=prueba']
+    },
+    business: {
+      label: 'I’m an employer', desc: 'For HR and mobility managers.',
+      steps: [['Mobility plan (Ley 9/2025)', 'business', ''], ['Velora+ Team', 'plus', ''], ['Request a diagnostic', 'contact', 'tipo=empresas']],
+      eyebrow: 'Velora+ Team · for employers', title: ['Your mobility plan,', 'in motion.'],
+      lead: 'Spain’s Ley 9/2025 requires work centres with more than 200 workers (or 100 per shift) to have a sustainable mobility plan that includes cycling. Velora+ Team provides the bikes, the maintenance and the report.',
+      cta1: ['Does the law apply to you?', 'business', ''], cta2: ['Request a diagnostic', 'contact', 'tipo=empresas'],
+      price: '€59.90 + VAT', priceNote: 'per bike a month · 24-month contract'
+    },
+    chosen: 'Selected'
+  },
+
+  calc: {
+    eyebrow: 'What does your commute cost?',
+    title: 'Put numbers on your commute.',
+    lead: 'Move the values to compare what your car costs today with Velora+.',
+    fields: { km: 'Kilometres a day (round trip)', days: 'Working days a month', fuel: 'Fuel price (€/l)', cons: 'Car consumption (l/100 km)', park: 'Parking a day (€)' },
+    assumption: 'team assumption',
+    car: 'Your car (fuel and parking)', free: 'Velora+ Free', haizea: 'Haizea + Velora+ Care', soon: 'coming soon',
+    perMonth: '/month',
+    formulasTitle: 'How we calculate it',
+    formulas: [
+      'Car = km a day × days a month × consumption ÷ 100 × fuel price + parking × days a month',
+      'Velora+ Free = €74.90 a month (VAT included)',
+      'Haizea + Care = €2,099 ÷ 36 months + €29.90 = €88.21 a month'
+    ],
+    note: 'The car cost only includes fuel and parking: it leaves out insurance, maintenance, taxes and depreciation. Spreading Haizea over 36 months, interest-free, is a team assumption, as are the starting values.',
+    cta: 'Book a test ride on your route'
+  },
+
+  quiz: {
+    eyebrow: 'Which Velora is right for me?',
+    title: 'Three questions, one recommendation.',
+    questions: [
+      { id: 'commute', t: 'How do you get to work today?', o: [['car', 'By car'], ['transit', 'By public transport'], ['bike', 'By bike'], ['other', 'Another way']] },
+      { id: 'own', t: 'Would you rather own the bike or pay a worry-free fee?', o: [['own', 'I want to own it'], ['fee', 'I’d rather pay monthly'], ['company', 'My employer pays']] },
+      { id: 'train', t: 'Do you combine it with a train or the metro?', o: [['yes', 'Yes'], ['no', 'No']] }
+    ],
+    pending: 'Answer all three questions to see your recommendation.',
+    resultEyebrow: 'Your recommendation',
+    cta: 'Book a test ride',
+    services: { own: 'Velora+ Care', fee: 'Velora+ Free', company: 'Velora+ Team' },
+    price: {
+      own: { Haizea: '€2,099 + Care €29.90 a month', Tximista: '€1,999 + Care €29.90 a month' },
+      fee: '€74.90 a month · coming soon',
+      company: '€59.90 + VAT a month · paid by your employer'
+    },
+    reasons: {
+      commute: { car: 'You commute without depending on the car or hunting for parking.', transit: 'You travel at your own pace, not to a timetable.', bike: 'Assistance up to 25 km/h takes the effort out of every day.', other: 'Assistance up to 25 km/h gets you there without the sweat.' },
+      bike: { Haizea: 'Haizea: 28″ wheels, with lights, mudguards and rack as standard.', Tximista: 'Tximista: folding, 20″ and up to 18 kg, to take on the train or the metro.' },
+      service: { own: 'Velora+ Care: annual service, theft cover (€150 excess) and a loan bike if a repair takes over 48 h.', fee: 'Velora+ Free: maintenance, parts and theft cover included, and you can keep it after 12 months at 30% off.', company: 'Velora+ Team: your employer pays, with maintenance, parts and theft cover included.' }
+    }
+  },
+
+  faq: {
+    eyebrow: 'Frequently asked questions',
+    title: 'What people ask us before leaving the car at home',
+    groups: [
+      ['The bike', [
+        ['What if it rains, or I’m in work clothes?', 'Haizea comes with mudguards and a rack as standard: no spray, and you carry your things without a backpack.'],
+        ['What about hills?', 'The 250 W motor assists you as you pedal, up to 25 km/h.'],
+        ['What happens to the battery in winter?', 'It is removable, so you can charge it indoors at home or at the office. Under any Velora+ service it is replaced if it falls below 70% of its capacity.']
+      ]],
+      ['The service', [
+        ['What if the repair takes time?', 'If it can’t be repaired within 48 hours, you get another bike (24 hours on Team Total). With Velora+ Care you get a loan bike when a repair takes over 48 hours.'],
+        ['What if my bike is stolen?', 'Theft is covered on every Velora+ service, with a €150 excess you know before you sign. Team Total adds own-damage cover with a €50 excess.'],
+        ['Which bikes does Velora+ Team include?', 'Haizea and Tximista. Each employee can move up to Bare or Oinaztu by paying the difference through payroll.']
+      ]],
+      ['The money', [
+        ['What if I move house or change jobs?', 'Velora+ Free has a flexible option at €84.90 a month with a 3-month term, and Velora+ Care can be paid monthly or annually.'],
+        ['Can I keep my Velora+ Free bike?', 'Yes. After 12 months you can buy it at 70% of a new bike’s retail price: €1,469 for Haizea and €1,399 for Tximista.'],
+        ['Is an employer-paid bike taxed?', 'An employer-paid bike may count as payment in kind, so each employer confirms its tax treatment.']
+      ]]
+    ]
+  },
+
+  waitlist: {
+    title: 'Be among the first in your city',
+    lead: 'Velora+ Free is coming soon. Leave your email and your city.',
+    send: 'Join the list'
+  },
+
+  confirm: {
+    title: 'Request received (academic demo)',
+    lead: 'No data has been sent or stored. In a real version, this is what would happen next:'
+  },
+
+  app: {
+    label: 'Concept prototype',
+    title: 'My bike', bike: 'Haizea',
+    battery: 'Battery', lock: 'Lock', lockOn: 'On', gps: 'GPS', gpsReady: 'Ready',
+    button: 'I have a problem',
+    done: 'Repair booked with your Velora workshop. If it isn’t ready within 48 h, we give you another bike.',
+    reset: 'Back'
+  },
+
+  business: {
+    eyebrow: 'Velora+ Team · employers',
+    title: 'Sustainable mobility for your workforce.',
+    lead: 'For HR and mobility managers: check whether Spain’s Ley 9/2025 applies to your site, estimate the cost of Velora+ Team and request a diagnostic.',
+    checker: {
+      eyebrow: 'Checker', title: 'Does the law apply to your site?',
+      rule: 'Ley 9/2025 requires work centres with more than 200 workers, or 100 per shift, to have a sustainable mobility plan that includes cycling.',
+      site: 'Workers at the site', shift: 'Workers on the largest shift',
+      yes: 'Based on your figures, your site is above the threshold and must have a sustainable mobility plan.',
+      no: 'Based on your figures, your site is not above the threshold of more than 200 workers or 100 per shift.',
+      empty: 'Enter your site’s figures.',
+      note: 'For guidance only; confirm with your legal adviser.'
+    },
+    stepsEyebrow: 'How it works', stepsTitle: 'Four steps, one invoice.',
+    steps: [
+      ['Diagnostic with HR', 'We review your site’s mobility plan with you.'],
+      ['Pilot at one site', 'We start with at least 10 bikes at one work centre.'],
+      ['Staff choose on the portal', 'Each person picks a bike; the local dealer delivers and services it.'],
+      ['One invoice and a quarterly report', 'With anonymised trips for your mobility plan.']
+    ],
+    sim: {
+      eyebrow: 'Simulator', title: 'What does it cost?',
+      bikes: 'Number of bikes', plan: 'Plan', team: 'Team', total: 'Team Total',
+      per: 'Price per bike a month', month: 'Monthly total (excl. VAT)', vat: 'VAT (21%)', withVat: 'Monthly total incl. VAT', contract: '24-month contract (excl. VAT)',
+      rules: 'At least 10 bikes per site and a 24-month contract. From 50 bikes, €3 less per bike a month (Team €56.90; Team Total €71.90).',
+      teamInc: 'Team: bike, maintenance, parts, theft and liability cover (€150 excess) and one service day a year.',
+      totalInc: 'Team Total: adds own-damage cover (€50 excess), 24 h replacement, a spare bike on site and two service days.',
+      note: 'Indicative simulation using Velora+ Team prices.'
+    },
+    cta: 'Request a diagnostic'
+  },
+
+  strategy: {
+    eyebrow: 'Marketing strategy',
+    title: 'How we thought about this site.',
+    lead: 'The marketing reasoning behind each section.',
+    targetsTitle: 'Target audiences',
+    targets: [
+      ['People who ride to work', 'Urban commuters who ride every working day. They have their own path from the home page: Haizea, a test ride on their route and Velora+ Care or Free.'],
+      ['Employers covered by Ley 9/2025', 'Sites with more than 200 workers or 100 per shift. They have their own page, with a checker, a cost simulator and a diagnostic.']
+    ],
+    posTitle: 'Positioning',
+    archTitle: 'Brand architecture',
+    arch: [['Velora', 'The bikes: Haizea, Bare, Tximista and Oinaztu.'], ['Velora+', 'The service layer (Care, Team and Free), sold by the same dealers.']],
+    funnelTitle: 'Funnel, and where it lives on the site',
+    funnel: [
+      ['Awareness', 'Bus-shelter campaign “Your 7 km, no sweat”, with a QR code to the home page.'],
+      ['Consideration', 'Commute calculator, the “Which Velora is right for me?” quiz and the FAQ.'],
+      ['Conversion', 'A test ride on your own route, and a diagnostic for employers.'],
+      ['Loyalty', 'Velora+ Care, a named workshop and buying the Free bike after 12 months.']
+    ],
+    kpiTitle: 'KPIs we would track',
+    kpis: ['Test-ride requests per city', 'Test-ride-to-purchase rate', 'Share of buyers adding Care', 'B2B diagnostics requested', 'Velora+ Free waitlist sign-ups'],
+    qrTitle: 'Campaign links (QR per city)',
+    qrLead: 'Each bus shelter carries a QR code with its city, so visits from each one can be measured:',
+    note: 'Academic project; Velora Mobility is a fictitious company and all figures are team assumptions.'
+  }
 };

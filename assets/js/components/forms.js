@@ -1,6 +1,7 @@
 import { CONFIG } from '../config.js';
 import { href } from '../router.js';
 import { esc } from './ui.js';
+import { campaignCity } from '../state.js';
 
 const fld = (id, label, control, { full = false, opt = false, f }) => `
   <div class="fld${full ? ' full' : ''}">
@@ -9,23 +10,31 @@ const fld = (id, label, control, { full = false, opt = false, f }) => `
     <span class="err" id="${id}-err" aria-live="polite"></span>
   </div>`;
 
-const select = (id, name, opts, f, required = true) =>
-  `<select id="${id}" name="${name}"${required ? ' required' : ''} aria-describedby="${id}-err"><option value="">${esc(f.choose)}</option>${opts.map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
+const select = (id, name, opts, f, required = true, chosen = '') =>
+  `<select id="${id}" name="${name}"${required ? ' required' : ''} aria-describedby="${id}-err"><option value="">${esc(f.choose)}</option>${opts.map(o => `<option${o === chosen ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
 
-export function formHTML(type, t, lang) {
+// In-page confirmation: nothing is sent or stored (academic demo).
+export function confirmHTML(t) {
+  const c = t.confirm, steps = t.contact.after[1];
+  return `<div class="confirm" tabindex="-1"><p class="confirm-title">${esc(c.title)}</p><p>${esc(c.lead)}</p>
+    <ol class="steps">${steps.map(([ti, p]) => `<li><div><h3>${esc(ti)}</h3><p>${esc(p)}</p></div></li>`).join('')}</ol></div>`;
+}
+
+export function formHTML(type, t, lang, prefill = {}) {
   const f = t.forms; const p = `${type}-`;
+  const city = campaignCity();
   const input = (n, kind, ac, req = true) => `<input id="${p}${n}" name="${n}" type="${kind}"${ac ? ` autocomplete="${ac}"` : ''}${req ? ' required' : ''} aria-describedby="${p}${n}-err">`;
   let h = `<form class="form" id="form-${type}" novalidate data-type="${type}">`;
   h += fld(`${p}name`, f.name, input('name', 'text', 'name'), { f });
   h += fld(`${p}email`, f.email, input('email', 'email', 'email'), { f });
   if (type === 'test') {
-    h += fld(`${p}city`, f.city, select(`${p}city`, 'city', ['Bilbao', 'Madrid', 'Zaragoza', f.cityOther], f), { f });
-    h += fld(`${p}model`, f.model, select(`${p}model`, 'model', ['Haizea', 'Bare', 'Tximista', 'Oinaztu'], f), { f });
+    h += fld(`${p}city`, f.city, select(`${p}city`, 'city', ['Bilbao', 'Madrid', 'Zaragoza', f.cityOther], f, true, city), { f });
+    h += fld(`${p}model`, f.model, select(`${p}model`, 'model', ['Haizea', 'Bare', 'Tximista', 'Oinaztu'], f, true, prefill.model || ''), { f });
     h += fld(`${p}phone`, f.phone, input('phone', 'tel', 'tel', false), { f, opt: true });
   }
   if (type === 'biz') {
     h += fld(`${p}company`, f.company, input('company', 'text', 'organization'), { f });
-    h += fld(`${p}city`, f.city, select(`${p}city`, 'city', ['Bilbao', 'Madrid', 'Zaragoza', f.cityOther], f), { f });
+    h += fld(`${p}city`, f.city, select(`${p}city`, 'city', ['Bilbao', 'Madrid', 'Zaragoza', f.cityOther], f, true, city), { f });
     h += fld(`${p}staff`, f.staff, select(`${p}staff`, 'staff', f.staffOpts, f), { f });
     h += fld(`${p}phone`, f.phone, input('phone', 'tel', 'tel', false), { f, opt: true });
   }
@@ -60,7 +69,12 @@ export function bindForm(form, t) {
     data.form = form.dataset.type;
     const submit = form.querySelector('[type="submit"]');
     const show = (cls, text) => { status.hidden = false; status.className = `form-status ${cls}`; status.textContent = text; };
-    if (!CONFIG.formEndpoint) { show('info', f.demo); return; }
+    if (!CONFIG.formEndpoint) {
+      status.hidden = false; status.className = 'form-status ok'; status.innerHTML = confirmHTML(t);
+      form.reset(); fields.forEach(el => el.removeAttribute('aria-invalid'));
+      status.querySelector('[tabindex]').focus();
+      return;
+    }
     submit.disabled = true; submit.firstChild.textContent = `${f.sending} `;
     try {
       const res = await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });

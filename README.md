@@ -6,7 +6,7 @@ Web de marca de **Velora+** (Velora Mobility, S.L.) y campaña de lanzamiento de
 - **Idiomas:** español (principal) e inglés.
 - **Referencia de estructura y experiencia:** [Sol-y-Mar](https://github.com/Ffraileand/Sol-y-Mar), que no se ha modificado.
 
-> **Imágenes provisionales.** Todavía no hay fotografía de producto de Haizea. Las imágenes de la bicicleta son una **ilustración genérica de e-bike urbana**, marcada como «Imagen provisional» en toda la web y en la marquesina. Hay que sustituirla por fotografía real antes de publicar la campaña (ver «Cambiar las imágenes»).
+> **Proyecto académico.** Velora Mobility es una empresa ficticia y las cifras son supuestos del equipo. Las imágenes de producto son **renders conceptuales** (no fotografías) y se etiquetan como «Render conceptual». Los formularios son una **demo académica**: no envían ni guardan datos.
 
 ---
 
@@ -21,7 +21,18 @@ Web de marca de **Velora+** (Velora Mobility, S.L.) y campaña de lanzamiento de
 | `#es-galeria` · `#en-gallery` | Galería con filtros y visor (bicicleta, detalles, campaña, marca) |
 | `#es-marca` · `#en-brand` | Quiénes somos, propuesta de valor, valores, nombres e identidad visual |
 | `#es-contacto` · `#en-contact` | Formularios: prueba, empresas e información (`?tipo=prueba|empresas|info`) |
-| `#es-privacidad` · `#en-privacy` | Política de privacidad (texto provisional) |
+| `#es-empresas` · `#en-business` | Empresas: comprobador Ley 9/2025 (orientativo), 4 pasos, simulador de coste Team / Team Total y «Solicita un diagnóstico» |
+| `#es-estrategia` · `#en-strategy` | Estrategia de marketing (enlazada desde el pie): públicos, posicionamiento, arquitectura de marca, embudo, KPI y enlaces QR |
+| `#es-privacidad` · `#en-privacy` | Política de privacidad (demo académica, sin almacenamiento de datos) |
+
+Novedades: selector de camino bajo la portada («Voy a trabajar en bici» / «Soy una empresa», se recuerda durante la visita), calculadora del trayecto en la portada, test de 3 preguntas y lista de espera de Velora+ Free en Velora+, preguntas frecuentes agrupadas con datos estructurados `FAQPage`, prototipo conceptual de la app en Diseño y tecnología, y botón fijo «Pide tu prueba» en móvil.
+
+### Enlaces QR de la marquesina (UTM)
+
+- Bilbao: `https://ffraileand.github.io/velora-web/#es-inicio?utm_source=marquesina&utm_campaign=haizea_lanzamiento&utm_content=bilbao`
+- Madrid: `…&utm_content=madrid` · Zaragoza: `…&utm_content=zaragoza`
+
+La web guarda los parámetros `utm_*` durante la visita (sessionStorage) y preselecciona la ciudad en los formularios.
 
 Todos los datos de producto, precios y servicios proceden del plan de marketing de Velora+ (Grupo F2). Las especificaciones de Haizea son **objetivos de diseño pendientes de validación**, y la web lo indica.
 
@@ -53,7 +64,6 @@ velora-web/
 │   │   ├── content/en.js   # Todos los textos en inglés
 │   │   ├── components/     # header, footer, forms, ui, reveal
 │   │   ├── views/          # Una vista por página
-│   │   └── art/bike.js     # Ilustración provisional de la bici (SVG) y sus encuadres
 │   ├── fonts/              # Poppins e Inter (WOFF, subconjunto latino)
 │   └── img/                # Logotipos, campaña e imagen para redes
 └── campaign/               # Marquesina (PNG, PDF y SVG editable), simulación y logotipos
@@ -88,12 +98,9 @@ También funciona en Netlify, Vercel o cualquier hosting estático: sube la carp
 - **Menú y rutas:** `assets/js/config.js`.
 - **Formularios:** por defecto funcionan en **modo demostración**: validan los campos, pero no envían nada y lo indican al usuario. Para recibir los mensajes, crea un formulario en un servicio como [Formspree](https://formspree.io) y pega su URL en `formEndpoint` dentro de `config.js`.
 
-### Cambiar las imágenes provisionales
+### Imágenes de producto
 
-1. Añade las fotos de Haizea en `assets/img/product/` (recomendado: JPG/WebP de 1600 px de ancho).
-2. En `assets/js/views/home.js`, `haizea.js`, `tech.js` y `gallery.js`, sustituye las llamadas a `bikeSVG(...)` por etiquetas `<img>` con texto alternativo.
-3. Quita las etiquetas «Imagen provisional» (`provTag(...)`) y el aviso del pie (`footer.provNote`).
-4. Repite la marquesina con la foto real: `campaign/velora-haizea-marquesina-es.svg` se puede abrir en Illustrator, Inkscape o Figma. Tienes que tener Poppins e Inter instaladas.
+Los renders conceptuales están en `assets/img/product/` (WebP, carga diferida). El mapa de archivos y el pie «Render conceptual» están en `assets/js/components/media.js`; los textos alternativos ES/EN, en el bloque `media` de `content/es.js` y `en.js`. Para pasar a fotografía real, sustituye los archivos manteniendo los nombres y cambia `media.caption`.
 
 ## Marquesina
 
@@ -119,7 +126,8 @@ El diseño combina las referencias de campaña aportadas: el escenario oscuro co
 
 ## Pendiente
 
-- Fotografía de producto de Haizea (y del resto de la gama).
+- Fotografía de producto de Haizea (y del resto de la gama). El render actual muestra un cambio de varias coronas con desviador y una carcasa en la zona del pedalier; conviene un render que refleje el motor en el buje trasero de 250 W y la transmisión de 7 velocidades.
+- La marquesina usa el render a 988 px de ancho: suficiente para pantalla y presentaciones, no para imprenta a 120 × 176 cm. Hace falta un render en alta resolución antes de imprimir.
 - Datos de contacto, dominio y direcciones de los talleres Velora.
 - Conectar los formularios a un buzón (`formEndpoint`).
 - Revisión legal de la política de privacidad.

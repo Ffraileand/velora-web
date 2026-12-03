@@ -4,10 +4,13 @@ import { parse, href } from './router.js';
 import { renderHeader, bindHeader } from './components/header.js';
 import { renderFooter } from './components/footer.js';
 import { reveal } from './components/reveal.js';
-import home from './views/home.js';
+import { captureUtm } from './state.js';
+import home, { mount as mountHome } from './views/home.js';
 import haizea from './views/haizea.js';
-import tech from './views/tech.js';
-import plus from './views/plus.js';
+import tech, { mount as mountTech } from './views/tech.js';
+import plus, { mount as mountPlus, faqJsonLd } from './views/plus.js';
+import business, { mount as mountBusiness } from './views/business.js';
+import strategy from './views/strategy.js';
 import gallery, { mount as mountGallery } from './views/gallery.js';
 import brand from './views/brand.js';
 import contact, { mount as mountContact } from './views/contact.js';
@@ -15,7 +18,9 @@ import privacy from './views/privacy.js';
 import notFound from './views/notfound.js';
 
 const VIEWS = {
-  home: { render: home }, haizea: { render: haizea }, tech: { render: tech }, plus: { render: plus },
+  home: { render: home, mount: mountHome }, haizea: { render: haizea },
+  tech: { render: tech, mount: mountTech }, plus: { render: plus, mount: mountPlus },
+  business: { render: business, mount: mountBusiness }, strategy: { render: strategy },
   gallery: { render: gallery, mount: mountGallery }, brand: { render: brand },
   contact: { render: contact, mount: mountContact }, privacy: { render: privacy }, notFound: { render: notFound }
 };
@@ -26,6 +31,20 @@ const footer = document.getElementById('site-footer');
 const skip = document.querySelector('.skip');
 let first = true;
 
+// Sticky "Pide tu prueba" button (shown on small screens only, via CSS).
+const sticky = document.createElement('a');
+sticky.className = 'btn btn-lime sticky-cta';
+document.body.appendChild(sticky);
+
+function setFaqLd(t, on) {
+  document.getElementById('faq-ld')?.remove();
+  if (!on) return;
+  const s = document.createElement('script');
+  s.type = 'application/ld+json'; s.id = 'faq-ld';
+  s.textContent = JSON.stringify(faqJsonLd(t));
+  document.head.appendChild(s);
+}
+
 document.documentElement.classList.add('js');
 
 function setMeta(t, route) {
@@ -34,6 +53,9 @@ function setMeta(t, route) {
   document.querySelector('meta[name="description"]').setAttribute('content', t.meta.description);
   document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
   document.querySelector('meta[property="og:description"]')?.setAttribute('content', t.meta.description);
+  document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', document.title);
+  document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', t.meta.description);
+  document.querySelector('meta[property="og:url"]')?.setAttribute('content', CONFIG.siteUrl + location.hash);
   document.querySelector('meta[property="og:locale"]')?.setAttribute('content', route.lang === 'es' ? 'es_ES' : 'en_GB');
 }
 
@@ -47,6 +69,7 @@ function render() {
   if (!route) { location.replace(href('home', preferredLang())); return; }
   const t = dict(route.lang);
   const view = VIEWS[route.key] || VIEWS.notFound;
+  captureUtm(route.query);
 
   setMeta(t, route);
   skip.textContent = t.common.skip;
@@ -54,6 +77,12 @@ function render() {
   bindHeader(header, onLang);
   footer.innerHTML = renderFooter(t, route.lang, route);
   footer.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => onLang(b.dataset.lang, b.dataset.href)));
+
+  sticky.textContent = t.common.sticky;
+  sticky.href = href('contact', route.lang, 'tipo=prueba');
+  sticky.hidden = route.key === 'contact';
+  document.body.classList.toggle('has-sticky', !sticky.hidden);
+  setFaqLd(t, route.key === 'plus');
 
   app.innerHTML = view.render(t, route.lang, route);
   view.mount?.(app, t, route.lang);

@@ -1,6 +1,6 @@
 import { href } from '../router.js';
-import { esc, eyebrow, head, btn, ticks, provTag, pageHead } from '../components/ui.js';
-import { bikeSVG } from '../art/bike.js';
+import { esc, eyebrow, head, btn, ticks, pageHead } from '../components/ui.js';
+import { productFigure } from '../components/media.js';
 
 export default function haizea(t, lang) {
   const h = t.haizea;
@@ -10,8 +10,7 @@ ${pageHead({ eyebrow: h.eyebrow, title: h.title, lead: h.lead })}
 <section class="section">
   <div class="wrap split">
     <div class="product-stage reveal">
-      ${provTag(t.common.prov)}
-      ${bikeSVG({ scheme: 'light', label: t.common.provAlt })}
+      ${productFigure('side', t, { eager: true })}
     </div>
     <div class="reveal" style="display:grid;gap:22px">
       <div class="chips">${h.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>

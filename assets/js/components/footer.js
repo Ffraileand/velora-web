@@ -18,14 +18,14 @@ export function renderFooter(t, lang, route) {
       <div><h2>${esc(f.explore)}</h2><ul>${explore}</ul></div>
       <div><h2>${esc(f.services)}</h2><ul>
         <li><a href="${href('plus', lang)}">${esc(f.care)}</a></li>
-        <li><a href="${href('plus', lang)}">${esc(f.team)}</a></li>
+        <li><a href="${href('business', lang)}">${esc(f.team)}</a></li>
         <li><a href="${href('plus', lang)}">${esc(f.free)}</a></li>
       </ul></div>
       <div><h2>${esc(f.lang)}</h2><div class="lang-switch" role="group" aria-label="${esc(t.common.langLabel)}">${langs}</div></div>
     </div>
     <div class="legal">
       <span>© ${new Date().getFullYear()} ${esc(f.rights)} · ${esc(f.provNote)}</span>
-      <a href="${href('privacy', lang)}">${esc(f.privacy)}</a>
+      <span class="legal-links"><a href="${href('strategy', lang)}">${esc(f.strategy)}</a> · <a href="${href('privacy', lang)}">${esc(f.privacy)}</a></span>
     </div>
   </div>`;
 }

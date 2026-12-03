@@ -17,10 +17,18 @@ export const CONFIG = {
     plus:    { es: 'velora-plus',         en: 'velora-plus' },
     gallery: { es: 'galeria',             en: 'gallery' },
     brand:   { es: 'marca',               en: 'brand' },
+    business: { es: 'empresas',           en: 'business' },
     contact: { es: 'contacto',            en: 'contact' },
+    strategy: { es: 'estrategia',         en: 'strategy' },
     privacy: { es: 'privacidad',          en: 'privacy' }
   },
 
   // Order of the main navigation.
-  nav: ['home', 'haizea', 'tech', 'plus', 'gallery', 'brand', 'contact']
+  nav: ['home', 'haizea', 'tech', 'plus', 'business', 'gallery', 'brand', 'contact'],
+
+  // Public URL, used for absolute links (Open Graph, campaign QR codes).
+  siteUrl: 'https://ffraileand.github.io/velora-web/',
+
+  // Cities with bus-shelter QR codes (utm_content).
+  campaignCities: ['bilbao', 'madrid', 'zaragoza']
 };

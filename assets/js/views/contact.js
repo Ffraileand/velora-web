@@ -16,7 +16,7 @@ ${pageHead({ eyebrow: c.eyebrow, title: c.title, lead: c.lead })}
       <div class="tabs" role="tablist" aria-label="${esc(c.eyebrow)}">
         ${TYPES.map(k => `<button type="button" role="tab" id="tab-${k}" aria-controls="panel-${k}" aria-selected="${k === active}" tabindex="${k === active ? 0 : -1}">${esc(c.tabs[k])}</button>`).join('')}
       </div>
-      ${TYPES.map(k => `<div role="tabpanel" id="panel-${k}" aria-labelledby="tab-${k}"${k === active ? '' : ' hidden'}>${formHTML(k, t, lang)}</div>`).join('')}
+      ${TYPES.map(k => `<div role="tabpanel" id="panel-${k}" aria-labelledby="tab-${k}"${k === active ? '' : ' hidden'}>${formHTML(k, t, lang, { model: route.query.get('modelo') || '' })}</div>`).join('')}
     </div>
     <aside class="reveal" style="display:grid;gap:18px">
       <h2 style="font-size:var(--fs-h3)">${esc(c.after[0])}</h2>

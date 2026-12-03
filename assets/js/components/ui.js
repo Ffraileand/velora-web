@@ -19,7 +19,6 @@ export const btn = (label, to, variant = '', extra = '') =>
 
 export const ticks = items => `<ul class="ticks">${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
 
-export const provTag = text => `<span class="prov-tag">${esc(text)}</span>`;
 
 export const pageHead = ({ eyebrow: eb, title, lead }) => `
   <section class="page-head">

@@ -1,18 +1,14 @@
 import { esc, asset, pageHead } from '../components/ui.js';
-import { bikeSVG } from '../art/bike.js';
+import { productImg } from '../components/media.js';
 
-// Gallery items. Bicycle images are provisional illustrations.
+// Gallery items. Bicycle images are concept renders (WebP).
 function items(t, lang) {
   const g = t.gallery.items;
-  const bike = (view, scheme = 'light') => ({ svg: bikeSVG({ scheme, view, label: t.common.provAlt }), prov: true });
+  const render = (name, size = '') => ({ cat: name === 'side' ? 'bike' : 'detail', size, label: name === 'side' ? g.side : g[name], html: productImg(name, t), render: true });
   return [
-    { cat: 'bike', size: 'wide', label: g.side, ...bike('full') },
-    { cat: 'bike', size: '', dark: true, label: g.sideDark, ...bike('full', 'dark') },
-    { cat: 'detail', label: g.hub, ...bike('hub') },
-    { cat: 'detail', label: g.battery, ...bike('battery') },
-    { cat: 'detail', label: g.drivetrain, ...bike('drivetrain') },
-    { cat: 'detail', label: g.cockpit, ...bike('cockpit') },
-    { cat: 'detail', label: g.rack, ...bike('rack') },
+    render('side', 'wide'),
+    render('bateria'), render('manillar'), render('transmision'),
+    render('buje-trasero'), render('portabultos'), render('freno-delantero'),
     { cat: 'campaign', size: 'tall', label: g.poster, img: asset(`img/campaign/marquesina-haizea-${lang}.jpg`), w: 900, h: 1329, alt: g.poster },
     { cat: 'campaign', size: 'tall', label: g.street, img: asset(`img/campaign/marquesina-instalada-${lang}.jpg`), w: 996, h: 1548, alt: t.home.streetAlt },
     { cat: 'brand', dark: true, contain: true, label: g.wordmark, img: asset('img/brand/velora-wordmark.svg'), w: 580, h: 112, alt: 'Velora+' },
@@ -24,7 +20,7 @@ function items(t, lang) {
 export default function gallery(t, lang) {
   const g = t.gallery;
   const list = items(t, lang);
-  const media = it => it.svg || `<img src="${it.img}" alt="${esc(it.alt)}" width="${it.w}" height="${it.h}" loading="lazy" decoding="async">`;
+  const media = it => it.html || `<img src="${it.img}" alt="${esc(it.alt)}" width="${it.w}" height="${it.h}" loading="lazy" decoding="async">`;
   return `
 ${pageHead({ eyebrow: g.eyebrow, title: g.title, lead: g.lead })}
 <section class="section">
@@ -36,7 +32,7 @@ ${pageHead({ eyebrow: g.eyebrow, title: g.title, lead: g.lead })}
       ${list.map((it, i) => `
       <figure class="tile ${it.size || ''}${it.dark ? ' dark-bg' : ''}${it.contain ? ' contain' : ''}" data-cat="${it.cat}">
         <button type="button" data-index="${i}" aria-label="${esc(it.label)}">${media(it)}</button>
-        <figcaption><span>${esc(it.label)}</span>${it.prov ? `<span class="prov">${esc(t.common.prov)}</span>` : ''}</figcaption>
+        <figcaption><span>${esc(it.label)}</span>${it.render ? `<span class="prov">${esc(t.media.caption)}</span>` : ''}</figcaption>
       </figure>`).join('')}
     </div>
   </div>
