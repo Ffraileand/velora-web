@@ -664,3 +664,32 @@ h1:focus, h1[tabindex="-1"]:focus, .confirm:focus { outline: none; }
 .range-link:focus-visible { outline-color: var(--forest); }
 @media (prefers-reduced-motion: reduce) { .range-link { transition: none; } }
 .main-nav a, .sub-btn { white-space: nowrap; }
+
+/* v4: home path links, bikes catalogue, business benefits */
+.path-btn { text-decoration: none; color: inherit; }
+.path-go { justify-self: start; margin-top: 6px; padding: 9px 16px; border-radius: var(--pill); background: var(--forest); color: var(--ivory); font-weight: 600; font-size: .92rem; transition: background var(--t-fast), color var(--t-fast); }
+.path-btn:hover .path-go { background: var(--lime); color: var(--forest); }
+.path-chosen { display: none !important; }
+
+.catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+.bike-card { display: grid; grid-template-rows: auto 1fr; background: #fff; border: 1px solid var(--line-light); border-radius: var(--radius); overflow: hidden; }
+.bike-card[hidden] { display: none; }
+.bike-card .render { gap: 0; position: relative; }
+.bike-card .render img { border-radius: 0; aspect-ratio: 4 / 3; object-fit: cover; }
+.bike-card .render figcaption { position: absolute; left: 14px; bottom: 14px; background: rgba(245,243,235,.92); padding: 6px 10px; border-radius: var(--pill); color: var(--forest); }
+.bike-body { display: grid; gap: 12px; align-content: start; padding: clamp(18px, 2.4vw, 28px); }
+.bike-body .badge { justify-self: start; font-size: .68rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; background: var(--lime); color: var(--forest); padding: 6px 10px; border-radius: var(--pill); }
+.bike-name { font-size: var(--fs-h3); color: var(--forest); }
+.bike-name span { font-family: var(--font-body); font-weight: 500; font-size: .95rem; color: var(--ink-soft); }
+.bike-specs { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--line-light); }
+.bike-specs div { display: grid; grid-template-columns: 34% 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line-light); font-size: .92rem; }
+.bike-specs dt { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--forest-500); padding-top: 2px; }
+.bike-specs dd { margin: 0; color: var(--ink); }
+.bike-use { font-size: .95rem; color: var(--ink-soft); }
+.bike-use strong { color: var(--forest); }
+@media (max-width: 760px) { .catalog { grid-template-columns: 1fr; } }
+
+.benefit { display: grid; gap: 14px; background: var(--ivory-100); border-radius: var(--radius); padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line-light); }
+.benefit h3 { color: var(--forest); }
+.model-card .render img { background: var(--ivory); }
+.path-title::before { display: none; }

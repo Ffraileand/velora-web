@@ -1,8 +1,8 @@
-import { href } from '../router.js?v=20261203c';
-import { esc, eyebrow, head, btn, ticks, asset } from '../components/ui.js?v=20261203c';
-import { productFigure } from '../components/media.js?v=20261203c';
-import { calculatorHTML, mountCalculator } from '../components/calculator.js?v=20261203c';
-import { getPath, setPath } from '../state.js?v=20261203c';
+import { href } from '../router.js?v=20261203d';
+import { esc, eyebrow, head, btn, ticks, asset } from '../components/ui.js?v=20261203d';
+import { productFigure } from '../components/media.js?v=20261203d';
+import { calculatorHTML, mountCalculator } from '../components/calculator.js?v=20261203d';
+import { getPath, setPath } from '../state.js?v=20261203d';
 
 export default function home(t, lang) {
   const h = t.home;
@@ -122,11 +122,11 @@ function pathSwitch(t, lang, path) {
     const p = P[key];
     return `
       <div class="path-card${path === key ? ' on' : ''}">
-        <button type="button" class="path-btn" data-path="${key}" aria-pressed="${path === key}">
+        <a class="path-btn" data-path="${key}" href="${href(key === 'business' ? 'business' : 'plus', lang)}">
           <span class="path-title">${esc(p.label)}</span>
           <span class="path-desc">${esc(p.desc)}</span>
-          <span class="path-chosen" aria-hidden="true">${esc(P.chosen)}</span>
-        </button>
+          <span class="path-go">${esc(p.go)} →</span>
+        </a>
         <ol class="path-steps">${p.steps.map(([l, k, q]) => `<li><a href="${href(k, lang, q)}">${esc(l)}</a></li>`).join('')}</ol>
       </div>`;
   };
@@ -141,15 +141,6 @@ function pathSwitch(t, lang, path) {
 
 export function mount(root, t, lang) {
   mountCalculator(root, t, lang);
-  root.querySelectorAll('.path-btn').forEach(b => b.addEventListener('click', () => {
-    const key = b.dataset.path;
-    setPath(key);
-    root.querySelectorAll('.path-btn').forEach(x => {
-      const on = x === b;
-      x.setAttribute('aria-pressed', String(on));
-      x.closest('.path-card').classList.toggle('on', on);
-    });
-    root.querySelector('.hero-copy').innerHTML = heroCopy(t, lang, key);
-    root.querySelector('.hero').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }));
+  // "I ride to work" goes to Velora+, "I'm an employer" to Business; the choice is remembered for the hero.
+  root.querySelectorAll('.path-btn').forEach(b => b.addEventListener('click', () => setPath(b.dataset.path)));
 }

@@ -1,5 +1,5 @@
-import { href } from '../router.js?v=20261203c';
-import { esc, eyebrow, head, btn, pageHead } from '../components/ui.js?v=20261203c';
+import { href } from '../router.js?v=20261203d';
+import { esc, eyebrow, head, btn, pageHead } from '../components/ui.js?v=20261203d';
 
 // Velora+ Team prices (excl. VAT). From 50 bikes: €3 less per bike a month.
 const PRICE = { team: 59.9, total: 74.9 };
@@ -13,8 +13,37 @@ export default function business(t, lang) {
 ${pageHead({ eyebrow: b.eyebrow, title: b.title, lead: b.lead })}
 <section class="section">
   <div class="wrap split top">
+    ${head({ eb: b.what.eyebrow, n: 1, title: b.what.title })}
+    <div class="reveal" style="display:grid;gap:16px">${b.what.paras.map(p => `<p class="lead" style="font-size:1.08rem">${esc(p)}</p>`).join('')}</div>
+  </div>
+  <div class="wrap grid grid-2" style="margin-top:clamp(28px,4vw,48px)">
+    ${b.plans.map((p, i) => `
+    <article class="card reveal${i ? ' featured' : ''}">
+      <span class="badge">${esc(p.badge)}</span>
+      <h3>${esc(p.name)}</h3>
+      <p class="price">${esc(p.price)}<small>${esc(p.small)}</small></p>
+      <ul class="ticks">${p.ticks.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    </article>`).join('')}
+  </div>
+  <p class="wrap footnote">${esc(b.plansNote)} ${esc(b.taxNote)}</p>
+</section>
+
+<section class="section sand">
+  <div class="wrap">
+    ${head({ eb: b.benefits.eyebrow, n: 2, title: b.benefits.title })}
+    <div class="grid grid-2">${b.benefits.groups.map(([g, items]) => `
+      <div class="reveal benefit">
+        <h3>${esc(g)}</h3>
+        <ul class="ticks">${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>`).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="section paper">
+  <div class="wrap split top">
     <div class="reveal" style="display:grid;gap:18px">
-      ${eyebrow(c.eyebrow, 1)}
+      ${eyebrow(c.eyebrow, 3)}
       <h2>${esc(c.title)}</h2>
       <p class="lead">${esc(c.rule)}</p>
     </div>
@@ -29,7 +58,7 @@ ${pageHead({ eyebrow: b.eyebrow, title: b.title, lead: b.lead })}
 
 <section class="section dark">
   <div class="wrap split top">
-    ${head({ eb: b.stepsEyebrow, n: 2, title: b.stepsTitle })}
+    ${head({ eb: b.stepsEyebrow, n: 4, title: b.stepsTitle })}
     <ol class="steps reveal">${b.steps.map(([ti, p]) => `<li><div><h3>${esc(ti)}</h3><p>${esc(p)}</p></div></li>`).join('')}</ol>
   </div>
 </section>
@@ -37,7 +66,7 @@ ${pageHead({ eyebrow: b.eyebrow, title: b.title, lead: b.lead })}
 <section class="section paper">
   <div class="wrap split top">
     <div class="reveal" style="display:grid;gap:18px">
-      ${eyebrow(s.eyebrow, 3)}
+      ${eyebrow(s.eyebrow, 5)}
       <h2>${esc(s.title)}</h2>
       <form class="form sim" novalidate>
         <div class="fld full"><label for="sim-bikes">${esc(s.bikes)}</label>
@@ -62,6 +91,16 @@ ${pageHead({ eyebrow: b.eyebrow, title: b.title, lead: b.lead })}
       </table>
       <p class="footnote">${esc(s.note)}</p>
       <div>${btn(b.cta, href('contact', lang, 'tipo=empresas'), 'btn-forest')}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark">
+  <div class="wrap split top">
+    ${head({ eb: b.request.eyebrow, n: 6, title: b.request.title, lead: b.request.lead })}
+    <div class="reveal" style="display:grid;gap:22px">
+      <ol class="steps">${b.request.steps.map(([ti, p]) => `<li><div><h3>${esc(ti)}</h3><p>${esc(p)}</p></div></li>`).join('')}</ol>
+      <div class="btn-row">${btn(b.cta, href('contact', lang, 'tipo=empresas'))}${btn(b.request.plus, href('plus', lang), 'btn-ghost')}</div>
     </div>
   </div>
 </section>`;

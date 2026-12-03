@@ -1,5 +1,5 @@
-import { href } from '../router.js?v=20261203c';
-import { esc, eyebrow, btn } from './ui.js?v=20261203c';
+import { href } from '../router.js?v=20261203d';
+import { esc, eyebrow, btn } from './ui.js?v=20261203d';
 
 // Starting values are team assumptions and are labelled as such on the page.
 const FIELDS = [

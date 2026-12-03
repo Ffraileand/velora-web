@@ -1,32 +1,31 @@
-import { CONFIG } from './config.js?v=20261203c';
-import { dict, preferredLang, rememberLang } from './i18n.js?v=20261203c';
-import { parse, href } from './router.js?v=20261203c';
-import { renderHeader, bindHeader } from './components/header.js?v=20261203c';
-import { renderFooter } from './components/footer.js?v=20261203c';
-import { reveal } from './components/reveal.js?v=20261203c';
-import { captureUtm } from './state.js?v=20261203c';
-import home, { mount as mountHome } from './views/home.js?v=20261203c';
-import { modelPage } from './views/model.js?v=20261203c';
-import ebikes from './views/ebikes.js?v=20261203c';
-import bikes from './views/bikes.js?v=20261203c';
-import tech, { mount as mountTech } from './views/tech.js?v=20261203c';
-import plus, { mount as mountPlus, faqJsonLd } from './views/plus.js?v=20261203c';
-import business, { mount as mountBusiness } from './views/business.js?v=20261203c';
-import strategy from './views/strategy.js?v=20261203c';
-import gallery, { mount as mountGallery } from './views/gallery.js?v=20261203c';
-import brand from './views/brand.js?v=20261203c';
-import contact, { mount as mountContact } from './views/contact.js?v=20261203c';
-import privacy from './views/privacy.js?v=20261203c';
-import notFound from './views/notfound.js?v=20261203c';
+import { CONFIG } from './config.js?v=20261203d';
+import { dict, preferredLang, rememberLang } from './i18n.js?v=20261203d';
+import { parse, href } from './router.js?v=20261203d';
+import { renderHeader, bindHeader } from './components/header.js?v=20261203d';
+import { renderFooter } from './components/footer.js?v=20261203d';
+import { reveal } from './components/reveal.js?v=20261203d';
+import { captureUtm } from './state.js?v=20261203d';
+import home, { mount as mountHome } from './views/home.js?v=20261203d';
+import { modelPage } from './views/model.js?v=20261203d';
+import ebikes from './views/ebikes.js?v=20261203d';
+import bikes, { mount as mountBikes } from './views/bikes.js?v=20261203d';
+import tech, { mount as mountTech } from './views/tech.js?v=20261203d';
+import plus, { mount as mountPlus, faqJsonLd } from './views/plus.js?v=20261203d';
+import business, { mount as mountBusiness } from './views/business.js?v=20261203d';
+import strategy from './views/strategy.js?v=20261203d';
+import gallery, { mount as mountGallery } from './views/gallery.js?v=20261203d';
+import brand from './views/brand.js?v=20261203d';
+import contact, { mount as mountContact } from './views/contact.js?v=20261203d';
+import privacy from './views/privacy.js?v=20261203d';
 
 const VIEWS = {
   home: { render: home, mount: mountHome },
-  ebikes: { render: ebikes }, bikes: { render: bikes },
+  ebikes: { render: ebikes }, bikes: { render: bikes, mount: mountBikes },
   ...Object.fromEntries(CONFIG.models.map(k => [k, { render: modelPage(k) }])),
   tech: { render: tech, mount: mountTech }, plus: { render: plus, mount: mountPlus },
   business: { render: business, mount: mountBusiness }, strategy: { render: strategy },
   gallery: { render: gallery, mount: mountGallery }, brand: { render: brand },
-  contact: { render: contact, mount: mountContact }, privacy: { render: privacy }, notFound: { render: notFound }
+  contact: { render: contact, mount: mountContact }, privacy: { render: privacy }
 };
 
 const app = document.getElementById('app');
@@ -71,8 +70,10 @@ function onLang(lang, target) {
 function render() {
   const route = parse();
   if (!route) { location.replace(href('home', preferredLang())); return; }
+  // Any unknown or alternative address opens the right page instead of an error.
+  if (!route.exact) { location.replace(href(route.key, route.lang, route.query.toString())); return; }
   const t = dict(route.lang);
-  const view = VIEWS[route.key] || VIEWS.notFound;
+  const view = VIEWS[route.key] || VIEWS.home;
   captureUtm(route.query);
 
   setMeta(t, route);

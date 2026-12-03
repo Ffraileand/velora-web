@@ -1,4 +1,4 @@
-import { esc, asset } from './ui.js?v=20261203c';
+import { esc, asset } from './ui.js?v=20261203d';
 
 // Product images (concept renders, WebP). Name = file suffix in assets/img/product/.
 const FILES = {
@@ -10,11 +10,22 @@ const FILES = {
   portabultos: ['haizea-detalle-portabultos.webp', 640, 480],
   'freno-delantero': ['haizea-detalle-freno-delantero.webp', 640, 480],
   montana: ['bici-montana.webp', 640, 640],
-  urbana: ['bici-urbana.webp', 640, 640]
+  urbana: ['bici-urbana.webp', 640, 640],
+  // Studio illustrations (drawn for this project): conventional bikes and e-bikes without a render
+  bidea: ['bici-bidea.webp', 1200, 900, 'illus'],
+  egunero: ['bici-egunero.webp', 1200, 900, 'illus'],
+  errepide: ['bici-errepide.webp', 1200, 900, 'illus'],
+  mendi: ['bici-mendi.webp', 1200, 900, 'illus'],
+  bare: ['ebike-bare.webp', 1200, 900, 'illus'],
+  tximista: ['ebike-tximista.webp', 1200, 900, 'illus'],
+  oinaztu: ['ebike-oinaztu.webp', 1200, 900, 'illus']
 };
 
+// Caption shown under each image: concept render or illustration.
+export const captionFor = (name, t) => (FILES[name]?.[3] === 'illus' ? t.media.illus : t.media.caption);
+
 // Main image of each e-bike model. Models without a render yet show a labelled placeholder.
-const MODEL_IMG = { haizea: 'side' };
+const MODEL_IMG = { haizea: 'side', bare: 'bare', tximista: 'tximista', oinaztu: 'oinaztu' };
 
 export function productImg(name, t, { eager = false, cls = '' } = {}) {
   const [file, w, h] = FILES[name];
@@ -23,7 +34,7 @@ export function productImg(name, t, { eager = false, cls = '' } = {}) {
 }
 
 export function productFigure(name, t, opts = {}) {
-  return `<figure class="render ${opts.figCls || ''}">${productImg(name, t, opts)}<figcaption>${esc(t.media.caption)}</figcaption></figure>`;
+  return `<figure class="render ${opts.figCls || ''}">${productImg(name, t, opts)}<figcaption>${esc(captionFor(name, t))}</figcaption></figure>`;
 }
 
 export function modelFigure(model, t, opts = {}) {

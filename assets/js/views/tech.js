@@ -1,5 +1,5 @@
-import { esc, eyebrow, head, pageHead } from '../components/ui.js?v=20261203c';
-import { productFigure } from '../components/media.js?v=20261203c';
+import { esc, eyebrow, head, pageHead } from '../components/ui.js?v=20261203d';
+import { productFigure } from '../components/media.js?v=20261203d';
 
 // Feature -> concept-render detail. The "cockpit" feature shows the app prototype instead.
 const IMG = { hub: 'buje-trasero', battery: 'bateria', drivetrain: 'transmision', rack: 'portabultos' };

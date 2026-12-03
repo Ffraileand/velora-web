@@ -1,20 +1,18 @@
-import { esc, asset, pageHead } from '../components/ui.js?v=20261203c';
-import { productImg } from '../components/media.js?v=20261203c';
+import { esc, asset, pageHead } from '../components/ui.js?v=20261203d';
+import { productImg, captionFor } from '../components/media.js?v=20261203d';
 
 // Gallery items. Bicycle images are concept renders (WebP).
 function items(t, lang) {
   const g = t.gallery.items;
-  const render = (name, size = '', cat = 'detail') => ({ cat: name === 'side' ? 'bike' : cat, size, label: name === 'side' ? g.side : g[name], html: productImg(name, t), render: true });
+  const img = (name, cat, size = '') => ({ cat, size, label: name === 'side' ? g.side : g[name], html: productImg(name, t), caption: captionFor(name, t) });
   return [
-    render('side', 'wide'),
-    render('montana', '', 'bike'), render('urbana', '', 'bike'),
-    render('bateria'), render('manillar'), render('transmision'),
-    render('buje-trasero'), render('portabultos'), render('freno-delantero'),
+    img('side', 'ebike', 'wide'), img('bare', 'ebike'), img('tximista', 'ebike'), img('oinaztu', 'ebike'),
+    img('bidea', 'bike'), img('egunero', 'bike'), img('errepide', 'bike'), img('mendi', 'bike'),
+    img('urbana', 'bike'), img('montana', 'bike'),
+    img('bateria', 'detail'), img('manillar', 'detail'), img('transmision', 'detail'),
+    img('buje-trasero', 'detail'), img('portabultos', 'detail'), img('freno-delantero', 'detail'),
     { cat: 'campaign', size: 'tall', label: g.poster, img: asset(`img/campaign/marquesina-haizea-${lang}.jpg`), w: 900, h: 1329, alt: g.poster },
-    { cat: 'campaign', size: 'tall', label: g.street, img: asset(`img/campaign/marquesina-instalada-${lang}.jpg`), w: 996, h: 1548, alt: t.home.streetAlt },
-    { cat: 'brand', dark: true, contain: true, label: g.wordmark, img: asset('img/brand/velora-name.svg'), w: 462, h: 112, alt: 'Velora' },
-    { cat: 'brand', contain: true, label: g.icon, img: asset('img/brand/velora-icon.svg'), w: 142, h: 142, alt: 'Velora+' },
-    { cat: 'brand', dark: true, contain: true, label: g.app, img: asset('img/brand/velora-app-icon.svg'), w: 150, h: 150, alt: 'Velora+' }
+    { cat: 'campaign', size: 'tall', label: g.street, img: asset(`img/campaign/marquesina-instalada-${lang}.jpg`), w: 996, h: 1548, alt: t.home.streetAlt }
   ];
 }
 
@@ -33,7 +31,7 @@ ${pageHead({ eyebrow: g.eyebrow, title: g.title, lead: g.lead })}
       ${list.map((it, i) => `
       <figure class="tile ${it.size || ''}${it.dark ? ' dark-bg' : ''}${it.contain ? ' contain' : ''}" data-cat="${it.cat}">
         <button type="button" data-index="${i}" aria-label="${esc(it.label)}">${media(it)}</button>
-        <figcaption><span>${esc(it.label)}</span>${it.render ? `<span class="prov">${esc(t.media.caption)}</span>` : ''}</figcaption>
+        <figcaption><span>${esc(it.label)}</span>${it.caption ? `<span class="prov">${esc(it.caption)}</span>` : ''}</figcaption>
       </figure>`).join('')}
     </div>
   </div>

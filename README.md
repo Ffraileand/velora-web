@@ -17,7 +17,7 @@ Web de marca de **Velora** (Velora Mobility, S.L.) y campaña de lanzamiento de 
 | `#es-inicio` · `#en-home` | Portada: Haizea como protagonista, promesas Velora+, formas de compra, campaña |
 | `#es-e-bikes` · `#en-e-bikes` | E-bikes Velora: las cuatro e-bikes por familias (urbanas y plegables) |
 | `#es-haizea`, `#es-bare`, `#es-tximista`, `#es-oinaztu` (igual en `#en-…`) | Una página por e-bike: precio, servicios Velora+, especificaciones, ventajas y gama completa |
-| `#es-bicis` · `#en-bikes` | Bicis Velora sin motor: montaña y urbanas (modelos y precios en el distribuidor) |
+| `#es-bicis` · `#en-bikes` | Catálogo de bicis sin motor (modelos conceptuales): Bidea (urbana), Egunero (uso diario), Errepide (carretera) y Mendi (montaña), con filtro por tipo |
 | `#es-diseno-y-tecnologia` · `#en-design-and-technology` | Motor, batería, transmisión, luces y app, antirrobo, fabricación |
 | `#es-velora-plus` · `#en-velora-plus` | Servicios Care, Team y Free, cómo funciona, empresas, preguntas frecuentes |
 | `#es-galeria` · `#en-gallery` | Galería con filtros y visor (bicicleta, detalles, campaña, marca) |
@@ -100,7 +100,8 @@ También funciona en Netlify, Vercel o cualquier hosting estático: sube la carp
 - **Colores y tipografía:** `assets/css/tokens.css`. Forest `#123D32`, Ivory `#F5F3EB` y Lime `#C7F36B` son los colores oficiales del *Brand Identity*.
 - **Menú y rutas:** `assets/js/config.js`. Una entrada en forma de lista es un desplegable (`['ebikes', 'haizea', …]`).
 - **Nombre:** la marca es **Velora** (bicis y e-bikes); **Velora+** nombra solo los servicios (Care, Team y Free). El logotipo de la cabecera y el pie es `velora-name.svg` / `velora-name-tagline.svg`: el logotipo oficial sin el «+».
-- **Modelos:** textos en el bloque `models` de `content/es.js` y `en.js`. Bare, Tximista y Oinaztu aún no tienen render y muestran un recuadro «Imagen pendiente»; para añadirlo, pon el archivo en `assets/img/product/` y regístralo en `MODEL_IMG` (`components/media.js`).
+- **Modelos:** textos en el bloque `models` de `content/es.js` y `en.js`. Haizea usa un render; Bare, Tximista, Oinaztu y las bicis sin motor usan ilustraciones de estudio dibujadas para el proyecto (etiqueta «Ilustración conceptual»). Para cambiar una imagen, sustituye el archivo en `assets/img/product/` manteniendo el nombre (mapa en `components/media.js`).
+- **Direcciones:** cualquier dirección desconocida o antigua abre la página correspondiente o la portada; la web no muestra páginas de error.
 - **Formularios:** por defecto funcionan en **modo demostración**: validan los campos, pero no envían nada y lo indican al usuario. Para recibir los mensajes, crea un formulario en un servicio como [Formspree](https://formspree.io) y pega su URL en `formEndpoint` dentro de `config.js`.
 
 ### Imágenes de producto

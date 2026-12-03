@@ -20,8 +20,7 @@ export default {
       bare: 'Bare · e-bike urbana premium · Velora',
       tximista: 'Tximista · e-bike plegable · Velora',
       oinaztu: 'Oinaztu · e-bike plegable premium · Velora',
-      bikes: 'Bicis de montaña y urbanas · Velora',
-      notFound: 'Página no encontrada · Velora'
+      bikes: 'Bicis de montaña y urbanas · Velora'
     }
   },
   common: {
@@ -209,9 +208,9 @@ export default {
 
   gallery: {
     eyebrow: 'Galería',
-    title: 'Haizea, de cerca.',
-    lead: 'Vistas del producto, detalles de componentes y la campaña de lanzamiento. Las imágenes de la bicicleta son renders conceptuales.',
-    filters: { all: 'Todo', bike: 'Bicicleta', detail: 'Detalles', campaign: 'Campaña', brand: 'Marca' },
+    title: 'Bicis Velora, de cerca.',
+    lead: 'Bicis, e-bikes, detalles de Haizea y la campaña de lanzamiento. Las imágenes de producto son renders e ilustraciones conceptuales.',
+    filters: { all: 'Todo', bike: 'Bicis', ebike: 'E-bikes', detail: 'Detalles de Haizea', campaign: 'Campaña' },
     items: {
       bateria: 'Batería extraíble',
       manillar: 'Manillar y potencia',
@@ -227,6 +226,8 @@ export default {
       cockpit: 'Manillar, pantalla y luz',
       rack: 'Portabultos y luz trasera',
       montana: 'Bici de montaña',
+      bidea: 'Bidea · urbana', egunero: 'Egunero · uso diario', errepide: 'Errepide · carretera', mendi: 'Mendi · montaña',
+      bare: 'Bare · e-bike urbana premium', tximista: 'Tximista · e-bike plegable', oinaztu: 'Oinaztu · e-bike plegable premium',
       urbana: 'Bici urbana',
       poster: 'Marquesina de lanzamiento',
       street: 'Instalada en una parada',
@@ -301,12 +302,11 @@ export default {
     explore: 'Explora', services: 'Servicios', lang: 'Idioma',
     care: 'Velora+ Care', team: 'Velora+ Team', free: 'Velora+ Free',
     rights: 'Velora Mobility, S.L.',
-    provNote: 'Imágenes de producto: renders conceptuales.',
+    provNote: 'Imágenes de producto: renders e ilustraciones conceptuales.',
     strategy: 'Estrategia de marketing',
     privacy: 'Privacidad'
   },
 
-  notFound: { title: 'Esta página no existe.', lead: 'Puede que el enlace esté mal o que la página se haya movido.', back: 'Volver al inicio' },
 
   media: {
     caption: 'Render conceptual',
@@ -319,6 +319,14 @@ export default {
     'freno-delantero': 'Detalle del freno de disco hidráulico delantero de Haizea',
     montana: 'Render conceptual de una bici de montaña Velora en verde Forest, con horquilla de suspensión y neumáticos de tacos, sobre fondo de hormigón',
     urbana: 'Render conceptual de una bici urbana Velora en verde Forest, de manillar plano y frenos de disco, junto a una pared blanca',
+    illus: 'Ilustración conceptual',
+    bidea: 'Ilustración de Bidea, bici urbana Velora de cuadro diamante verde Forest con guardabarros, luces y neumáticos de flanco marrón',
+    egunero: 'Ilustración de Egunero, bici Velora de paso bajo en color Ivory con portabultos, guardabarros y neumáticos de flanco marrón',
+    errepide: 'Ilustración de Errepide, bici de carretera Velora verde oscuro con manillar curvo y llantas de perfil alto',
+    mendi: 'Ilustración de Mendi, bici de montaña Velora en color Lime con horquilla de suspensión y neumáticos de tacos',
+    bare: 'Ilustración de Bare, e-bike urbana Velora verde oscuro de cuadro medio, con motor central, correa, guardabarros y luces',
+    tximista: 'Ilustración de Tximista, e-bike plegable Velora de 20″ en verde Forest con batería en el cuadro y guardabarros',
+    oinaztu: 'Ilustración de Oinaztu, e-bike plegable Velora de 20″ en color Ivory con batería en el cuadro',
     pending: 'Imagen pendiente',
     pendingAlt: 'Imagen pendiente de {name}: todavía no hay render de este modelo'
   },
@@ -327,14 +335,14 @@ export default {
     eyebrow: 'Elige tu camino',
     title: '¿Cómo vas a usar Velora?',
     individual: {
-      label: 'Voy a trabajar en bici', desc: 'Para quien pedalea cada día laborable.',
+      label: 'Voy a trabajar en bici', go: 'Ir a Velora+', desc: 'Para quien pedalea cada día laborable.',
       steps: [['Conoce Haizea', 'haizea', ''], ['Pruébala en tu ruta', 'contact', 'tipo=prueba'], ['Elige Velora+ Care o Free', 'plus', '']],
       eyebrow: 'Nueva Haizea · e-bike urbana', title: ['Tus 7 km,', 'sin sudar.'],
       lead: 'Haizea es la e-bike urbana de Velora. Puedes comprarla, alquilarla o conseguirla a través de tu empresa, y un taller Velora cercano se encarga de que siga rodando.',
       cta1: ['Descubre Haizea', 'haizea', ''], cta2: ['Pide tu prueba', 'contact', 'tipo=prueba']
     },
     business: {
-      label: 'Soy una empresa', desc: 'Para RR. HH. y responsables de movilidad.',
+      label: 'Soy una empresa', go: 'Ir a Empresas', desc: 'Para RR. HH. y responsables de movilidad.',
       steps: [['Plan de movilidad (Ley 9/2025)', 'business', ''], ['Velora+ Team', 'plus', ''], ['Solicita un diagnóstico', 'contact', 'tipo=empresas']],
       eyebrow: 'Velora+ Team · para empresas', title: ['Tu plan de movilidad,', 'en marcha.'],
       lead: 'La Ley 9/2025 obliga a los centros de trabajo de más de 200 personas (o 100 por turno) a tener un plan de movilidad sostenible que incluya la bici. Velora+ Team pone las bicis, el mantenimiento y el informe.',
@@ -429,6 +437,50 @@ export default {
   },
 
   business: {
+    what: {
+      eyebrow: 'Qué es Velora+ Team',
+      title: 'E-bikes para tu plantilla, sin gestionar una flota.',
+      paras: [
+        'Velora+ Team es el servicio de Velora para empresas: la empresa paga una cuota mensual por bici y su plantilla va al trabajo en una e-bike Velora, con el mantenimiento, el seguro y el servicio incluidos.',
+        'Cada persona elige una Haizea o una Tximista en el portal de RR. HH. y puede subir a Bare o a Oinaztu pagando la diferencia en nómina. El distribuidor Velora de la zona entrega las bicis y las mantiene.',
+        'Empezamos con un piloto de 20 empresas en Bilbao, Madrid y Zaragoza.'
+      ]
+    },
+    plans: [
+      { badge: 'Team', name: 'Velora+ Team', price: '59,90 € + IVA', small: 'por bici y mes · 56,90 € + IVA desde 50 bicis',
+        ticks: ['Haizea o Tximista, con todo el mantenimiento y las piezas', 'Robo y responsabilidad civil (franquicia de 150 €)', 'Reparación o sustitución en 48 h', 'Un día de servicio al año en el centro de trabajo', 'Portal de RR. HH. e informe para el plan de movilidad'] },
+      { badge: 'Team Total', name: 'Velora+ Team Total', price: '74,90 € + IVA', small: 'por bici y mes · 71,90 € + IVA desde 50 bicis',
+        ticks: ['Todo lo de Team', 'Daños propios (franquicia de 50 €)', 'Sustitución en 24 h', 'Bici de reserva en el centro de trabajo', 'Dos días de servicio al año'] }
+    ],
+    plansNote: 'Contrato de 24 meses y al menos 10 bicis por sede. Mejora a Bare (14,90 € + IVA al mes) o a Oinaztu (8,90 € + IVA al mes) en nómina. Team Total desde 50 bicis (71,90 €): supuesto del equipo, con la misma rebaja de 3 €.',
+    benefits: {
+      eyebrow: 'Beneficios',
+      title: 'Para la empresa y para su plantilla.',
+      groups: [
+        ['Para la empresa', [
+          'Una medida que cuenta para el plan de movilidad sostenible que exige la Ley 9/2025.',
+          'Una sola factura y un informe trimestral de trayectos anonimizados para el plan.',
+          'Sin flota que gestionar: el distribuidor local entrega y mantiene las bicis.',
+          'Coste conocido: una cuota por bici y mes durante 24 meses.']],
+        ['Para la plantilla', [
+          'Una e-bike para ir a trabajar sin comprarla.',
+          'Un taller Velora con nombre, cerca de casa o del trabajo.',
+          'Reparación o sustitución en 48 h (24 h con Team Total) y robo cubierto.',
+          'Prueba en su propia ruta, entrega de 15 minutos y botón «Tengo un problema» en la app.']]
+      ]
+    },
+    request: {
+      eyebrow: 'Cómo empezar',
+      title: 'Solicita un diagnóstico.',
+      lead: 'El equipo B2B de Velora atiende a cada empresa junto con el distribuidor Velora de su zona.',
+      steps: [
+        ['Envía el formulario', 'Elige «Empresas» en Contacto y cuéntanos el tamaño de tu centro.'],
+        ['Diagnóstico con RR. HH.', 'Revisamos juntos el plan de movilidad de tu centro.'],
+        ['Piloto en una sede', 'Empezamos con al menos 10 bicis en un centro de trabajo.']
+      ],
+      plus: 'Ver todos los servicios Velora+'
+    },
+    taxNote: 'Una bici pagada por la empresa puede contar como retribución en especie: cada empresa confirma el tratamiento fiscal.',
     eyebrow: 'Velora+ Team · empresas',
     title: 'Movilidad sostenible para tu plantilla.',
     lead: 'Para responsables de RR. HH. y de movilidad: comprueba si tu centro está obligado por la Ley 9/2025, calcula el coste de Velora+ Team y solicita un diagnóstico.',
@@ -590,12 +642,29 @@ export default {
   bikes: {
     eyebrow: 'Bicis Velora',
     title: 'Bicis para cada camino.',
-    lead: 'Llevamos 25 años diseñando, montando y distribuyendo bicicletas. Además de las e-bikes, la gama Velora incluye bicis de montaña y urbanas, a la venta en distribuidores especializados.',
-    cats: [
-      { id: 'montana', img: 'montana', kind: 'Montaña', title: 'Bicis de montaña', text: 'Para pistas, senderos y salidas de fin de semana.', ticks: ['Sin motor', 'Diseño y montaje en la UE', 'Piezas estándar, fáciles de reparar'] },
-      { id: 'urbana', img: 'urbana', kind: 'Urbana', title: 'Bicis urbanas', text: 'Para moverte por la ciudad y pasear.', ticks: ['Sin motor', 'Diseño y montaje en la UE', 'Piezas estándar, fáciles de reparar'] }
+    lead: 'Llevamos 25 años diseñando, montando y distribuyendo bicicletas. Además de las e-bikes, Velora tiene bicis sin motor para la ciudad, el día a día, la carretera y la montaña, a la venta en distribuidores especializados.',
+    filterLabel: 'Filtrar por tipo',
+    all: 'Todas',
+    useLabel: 'Uso recomendado:',
+    models: [
+      { key: 'bidea', name: 'Bidea', meaning: '«el camino»', kind: 'Urbana',
+        text: 'Urbana de cuadro diamante y postura erguida, con guardabarros, luces y neumáticos de flanco marrón.',
+        specs: [['Cuadro', 'Aluminio, cuadro diamante'], ['Cambio', 'Buje interno de 8 velocidades'], ['Ruedas', '700 × 40 mm, flanco marrón'], ['Frenos', 'Disco'], ['Equipamiento', 'Guardabarros, luces y cubrecadena']],
+        use: 'trayectos por ciudad y paseos.' },
+      { key: 'egunero', name: 'Egunero', meaning: '«cada día»', kind: 'Uso diario',
+        text: 'Cuadro de paso bajo, fácil de subir con ropa de calle, y todo lo necesario para llevar cosas cada día.',
+        specs: [['Cuadro', 'Aluminio, paso bajo'], ['Cambio', '7 velocidades'], ['Ruedas', '700 × 44 mm, flanco marrón'], ['Frenos', 'Disco'], ['Equipamiento', 'Portabultos, guardabarros, luces, cubrecadena y pata de cabra']],
+        use: 'ir a trabajar, a clase o a la compra.' },
+      { key: 'errepide', name: 'Errepide', meaning: '«carretera»', kind: 'Carretera',
+        text: 'Bici de carretera de manillar curvo y llantas de perfil alto, con geometría cómoda para salidas largas.',
+        specs: [['Cuadro', 'Aluminio, geometría endurance'], ['Cambio', '2 × 11 velocidades'], ['Ruedas', '700 × 28 mm, llanta de perfil alto'], ['Frenos', 'Disco hidráulico'], ['Manillar', 'Curvo, con cinta']],
+        use: 'salidas por carretera y entrenamiento.' },
+      { key: 'mendi', name: 'Mendi', meaning: '«montaña»', kind: 'Montaña',
+        text: 'Rígida de montaña con horquilla de suspensión y ruedas de 29″ con tacos, para pistas y senderos.',
+        specs: [['Cuadro', 'Aluminio, rígida'], ['Horquilla', 'Suspensión de 100 mm'], ['Cambio', '1 × 12 velocidades'], ['Ruedas', '29 × 2,3″, de tacos'], ['Frenos', 'Disco hidráulico']],
+        use: 'pistas y senderos de montaña.' }
     ],
-    note: 'Modelos, tallas y precios: consúltalos en tu distribuidor Velora. La gama también incluye bicis infantiles.',
+    note: 'Modelos conceptuales creados para el proyecto académico: imágenes ilustrativas y características orientativas. Tallas y precios, en tu distribuidor Velora. La gama también incluye bicis infantiles.',
     whyEyebrow: 'Por qué Velora',
     whyTitle: 'La misma bici, cuidada cerca.',
     why: [
