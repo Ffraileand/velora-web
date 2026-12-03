@@ -1,23 +1,23 @@
-import { CONFIG } from './config.js';
-import { dict, preferredLang, rememberLang } from './i18n.js';
-import { parse, href } from './router.js';
-import { renderHeader, bindHeader } from './components/header.js';
-import { renderFooter } from './components/footer.js';
-import { reveal } from './components/reveal.js';
-import { captureUtm } from './state.js';
-import home, { mount as mountHome } from './views/home.js';
-import { modelPage } from './views/model.js';
-import ebikes from './views/ebikes.js';
-import bikes from './views/bikes.js';
-import tech, { mount as mountTech } from './views/tech.js';
-import plus, { mount as mountPlus, faqJsonLd } from './views/plus.js';
-import business, { mount as mountBusiness } from './views/business.js';
-import strategy from './views/strategy.js';
-import gallery, { mount as mountGallery } from './views/gallery.js';
-import brand from './views/brand.js';
-import contact, { mount as mountContact } from './views/contact.js';
-import privacy from './views/privacy.js';
-import notFound from './views/notfound.js';
+import { CONFIG } from './config.js?v=20261203c';
+import { dict, preferredLang, rememberLang } from './i18n.js?v=20261203c';
+import { parse, href } from './router.js?v=20261203c';
+import { renderHeader, bindHeader } from './components/header.js?v=20261203c';
+import { renderFooter } from './components/footer.js?v=20261203c';
+import { reveal } from './components/reveal.js?v=20261203c';
+import { captureUtm } from './state.js?v=20261203c';
+import home, { mount as mountHome } from './views/home.js?v=20261203c';
+import { modelPage } from './views/model.js?v=20261203c';
+import ebikes from './views/ebikes.js?v=20261203c';
+import bikes from './views/bikes.js?v=20261203c';
+import tech, { mount as mountTech } from './views/tech.js?v=20261203c';
+import plus, { mount as mountPlus, faqJsonLd } from './views/plus.js?v=20261203c';
+import business, { mount as mountBusiness } from './views/business.js?v=20261203c';
+import strategy from './views/strategy.js?v=20261203c';
+import gallery, { mount as mountGallery } from './views/gallery.js?v=20261203c';
+import brand from './views/brand.js?v=20261203c';
+import contact, { mount as mountContact } from './views/contact.js?v=20261203c';
+import privacy from './views/privacy.js?v=20261203c';
+import notFound from './views/notfound.js?v=20261203c';
 
 const VIEWS = {
   home: { render: home, mount: mountHome },

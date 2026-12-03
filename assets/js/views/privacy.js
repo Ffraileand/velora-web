@@ -1,4 +1,4 @@
-import { esc, pageHead } from '../components/ui.js';
+import { esc, pageHead } from '../components/ui.js?v=20261203c';
 export default function privacy(t) {
   const p = t.privacy;
   return `${pageHead({ eyebrow: p.eyebrow, title: p.title, lead: p.lead })}

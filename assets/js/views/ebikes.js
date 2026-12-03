@@ -1,6 +1,6 @@
-import { href } from '../router.js';
-import { esc, head, btn, pageHead } from '../components/ui.js';
-import { modelFigure } from '../components/media.js';
+import { href } from '../router.js?v=20261203c';
+import { esc, head, btn, pageHead } from '../components/ui.js?v=20261203c';
+import { modelFigure } from '../components/media.js?v=20261203c';
 
 // E-bikes overview: the four Velora e-bikes, grouped by family.
 export default function ebikes(t, lang) {

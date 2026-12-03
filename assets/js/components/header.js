@@ -1,6 +1,6 @@
-import { CONFIG } from '../config.js';
-import { href, translate } from '../router.js';
-import { esc, asset } from './ui.js';
+import { CONFIG } from '../config.js?v=20261203c';
+import { href, translate } from '../router.js?v=20261203c';
+import { esc, asset } from './ui.js?v=20261203c';
 
 
 
@@ -14,7 +14,7 @@ export function renderHeader(t, lang, route) {
       <button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-${group}">${esc(t.nav[group])}<span class="chev" aria-hidden="true"></span></button>
       <ul class="sub" id="sub-${group}">
         <li><a href="${href(group, lang)}"${cur(group)}>${esc(t.nav.allEbikes)}</a></li>
-        ${kids.map(c => `<li><a href="${href(c, lang)}"${cur(c)}><b>${esc(t.nav[c])}</b><small>${esc(t.models[c].kind)}</small></a></li>`).join('')}
+        ${kids.map(c => `<li><a href="${href(c, lang)}"${cur(c)}><b>${esc(t.nav[c])}</b><small>${esc(t.models?.[c]?.kind || '')}</small></a></li>`).join('')}
       </ul></li>`;
   }).join('');
   const langs = CONFIG.languages.map(l =>

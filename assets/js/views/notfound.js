@@ -1,5 +1,5 @@
-import { href } from '../router.js';
-import { esc, btn } from '../components/ui.js';
+import { href } from '../router.js?v=20261203c';
+import { esc, btn } from '../components/ui.js?v=20261203c';
 export default function notFound(t, lang) {
   const n = t.notFound;
   return `<section class="section nf"><div class="wrap" style="display:grid;gap:18px;justify-items:center">

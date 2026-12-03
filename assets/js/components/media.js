@@ -1,4 +1,4 @@
-import { esc, asset } from './ui.js';
+import { esc, asset } from './ui.js?v=20261203c';
 
 // Product images (concept renders, WebP). Name = file suffix in assets/img/product/.
 const FILES = {

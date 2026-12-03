@@ -1,5 +1,5 @@
-import { href } from '../router.js';
-import { esc, eyebrow, btn } from './ui.js';
+import { href } from '../router.js?v=20261203c';
+import { esc, eyebrow, btn } from './ui.js?v=20261203c';
 
 // "Which Velora is right for me?" — answers stay in the page; nothing is stored.
 export function quizHTML(t) {

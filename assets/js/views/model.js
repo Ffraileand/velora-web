@@ -1,7 +1,7 @@
-import { CONFIG } from '../config.js';
-import { href } from '../router.js';
-import { esc, head, btn, ticks, pageHead } from '../components/ui.js';
-import { modelFigure } from '../components/media.js';
+import { CONFIG } from '../config.js?v=20261203c';
+import { href } from '../router.js?v=20261203c';
+import { esc, head, btn, ticks, pageHead } from '../components/ui.js?v=20261203c';
+import { modelFigure } from '../components/media.js?v=20261203c';
 
 // One page per Velora e-bike. Haizea has the full copy in t.haizea; the other
 // models override only what is specific to them (t.models[key].page).

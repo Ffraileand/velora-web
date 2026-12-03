@@ -1,8 +1,8 @@
-import { href } from '../router.js';
-import { esc, eyebrow, head, btn, ticks, asset } from '../components/ui.js';
-import { productFigure } from '../components/media.js';
-import { calculatorHTML, mountCalculator } from '../components/calculator.js';
-import { getPath, setPath } from '../state.js';
+import { href } from '../router.js?v=20261203c';
+import { esc, eyebrow, head, btn, ticks, asset } from '../components/ui.js?v=20261203c';
+import { productFigure } from '../components/media.js?v=20261203c';
+import { calculatorHTML, mountCalculator } from '../components/calculator.js?v=20261203c';
+import { getPath, setPath } from '../state.js?v=20261203c';
 
 export default function home(t, lang) {
   const h = t.home;

@@ -90,6 +90,7 @@ La web se publica con **GitHub Pages** desde la rama `main` (carpeta raíz):
 1. En GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**.
 2. Rama `main`, carpeta `/ (root)`. Guardar.
 3. Cada `git push` a `main` actualiza la web en uno o dos minutos.
+4. Al publicar cambios en CSS o JS, cambia la versión `?v=…` en `index.html` y en los `import` de `assets/js` (búsqueda y reemplazo), para que los navegadores no mezclen archivos nuevos con otros guardados en caché.
 
 También funciona en Netlify, Vercel o cualquier hosting estático: sube la carpeta tal cual.
 

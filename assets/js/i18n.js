@@ -1,6 +1,6 @@
-import { CONFIG } from './config.js';
-import es from './content/es.js';
-import en from './content/en.js';
+import { CONFIG } from './config.js?v=20261203c';
+import es from './content/es.js?v=20261203c';
+import en from './content/en.js?v=20261203c';
 
 const DICTS = { es, en };
 const KEY = 'velora-lang';

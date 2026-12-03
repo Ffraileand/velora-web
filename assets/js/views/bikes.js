@@ -1,6 +1,6 @@
-import { href } from '../router.js';
-import { esc, head, btn, ticks, pageHead } from '../components/ui.js';
-import { productFigure } from '../components/media.js';
+import { href } from '../router.js?v=20261203c';
+import { esc, head, btn, ticks, pageHead } from '../components/ui.js?v=20261203c';
+import { productFigure } from '../components/media.js?v=20261203c';
 
 // Conventional (non-electric) Velora bicycles, sold through specialist dealers.
 export default function bikes(t, lang) {

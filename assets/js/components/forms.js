@@ -1,7 +1,7 @@
-import { CONFIG } from '../config.js';
-import { href } from '../router.js';
-import { esc } from './ui.js';
-import { campaignCity } from '../state.js';
+import { CONFIG } from '../config.js?v=20261203c';
+import { href } from '../router.js?v=20261203c';
+import { esc } from './ui.js?v=20261203c';
+import { campaignCity } from '../state.js?v=20261203c';
 
 const fld = (id, label, control, { full = false, opt = false, f }) => `
   <div class="fld${full ? ' full' : ''}">
